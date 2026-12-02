@@ -137,16 +137,16 @@ Frontend, trải nghiệm người dùng
 
 Đây là phần lõi dùng chung cho mọi loại đơn từ, nên làm trước chấm công và nghỉ phép.
 
-- [ ] [BE] Engine phê duyệt dùng chung: đơn → các bước duyệt → kết quả
-- [ ] [BE+FE] Cấu hình luồng duyệt theo loại đơn: 1–n cấp (quản lý trực tiếp, trưởng phòng, HR, người cụ thể)
-- [ ] [BE] Điều kiện rẽ nhánh (ví dụ nghỉ trên 3 ngày thì cần thêm giám đốc duyệt)
-- [ ] [BE+FE] Duyệt, từ chối (bắt buộc ghi lý do), trả lại để sửa, huỷ đơn
-- [ ] [BE+FE] Uỷ quyền duyệt khi người duyệt vắng mặt
-- [ ] [FE] ⭐ Trang "Chờ tôi duyệt": duyệt nhanh, duyệt hàng loạt
-- [ ] [FE] Lịch sử duyệt của từng đơn dạng timeline
-- [ ] [BE+FE] ⭐ Thông báo trong ứng dụng (chuông, số chưa đọc, đánh dấu đã đọc)
+- [x] [BE] Engine phê duyệt dùng chung: đơn → các bước duyệt → kết quả _(module `approvals`, loại đơn đăng ký qua `ApprovalTypes`)_
+- [x] [BE+FE] Cấu hình luồng duyệt theo loại đơn: 1–n cấp (quản lý trực tiếp, trưởng phòng, HR, người cụ thể) _(Cài đặt → Luồng phê duyệt)_
+- [x] [BE] Điều kiện rẽ nhánh (ví dụ nghỉ trên 3 ngày thì cần thêm giám đốc duyệt) _(mỗi bước có điều kiện theo trường do loại đơn khai báo)_
+- [x] [BE+FE] Duyệt, từ chối (bắt buộc ghi lý do), trả lại để sửa, huỷ đơn
+- [x] [BE+FE] Uỷ quyền duyệt khi người duyệt vắng mặt
+- [x] [FE] ⭐ Trang "Chờ tôi duyệt": duyệt nhanh, duyệt hàng loạt
+- [x] [FE] Lịch sử duyệt của từng đơn dạng timeline
+- [x] [BE+FE] ⭐ Thông báo trong ứng dụng (chuông, số chưa đọc, đánh dấu đã đọc) _(tự kiểm tra mỗi 30 giây)_
 - [ ] [BE] Thông báo thời gian thực (WebSocket)
-- [ ] [BE] Thông báo qua email theo mẫu
+- [x] [BE] Thông báo qua email theo mẫu _(email kèm nút mở đơn, bật/tắt theo từng luồng duyệt)_
 - [ ] [BE] Thông báo qua Zalo OA / Telegram
 - [ ] [FE] Người dùng tự chọn loại thông báo muốn nhận
 - [ ] [BE+FE] Bảng tin nội bộ: thông báo công ty, ghim tin, xác nhận đã đọc
@@ -214,7 +214,7 @@ Frontend, trải nghiệm người dùng
 ## 10. Cổng nhân viên (Self-service)
 
 - [ ] [FE] ⭐ Trang chủ nhân viên: chấm công nhanh, phép còn lại, đơn đang chờ, thông báo, sinh nhật
-- [ ] [FE] Xem và đề nghị cập nhật thông tin cá nhân (HR duyệt)
+- [x] [FE] Xem và đề nghị cập nhật thông tin cá nhân (HR duyệt) _(loại đơn đầu tiên chạy trên bộ máy phê duyệt)_
 - [ ] [FE] Xem bảng công của tôi, phiếu lương của tôi, hợp đồng của tôi
 - [ ] [FE] Tạo và theo dõi đơn của tôi
 - [ ] [FE] Danh bạ công ty (tìm đồng nghiệp, xem phòng ban, liên hệ)

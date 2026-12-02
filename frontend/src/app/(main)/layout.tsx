@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { Forbidden } from '@/components/forbidden';
 import { CommandMenu } from '@/components/layout/command-menu';
 import { Logo, Sidebar, SidebarNav } from '@/components/layout/sidebar';
+import { NotificationBell } from '@/components/layout/notification-bell';
 import { UserMenu } from '@/components/layout/user-menu';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
@@ -86,7 +87,8 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <kbd className="hidden rounded border bg-muted px-1.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
           </button>
 
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1">
+            <NotificationBell />
             <UserMenu />
           </div>
         </header>

@@ -7,6 +7,7 @@ import { spring } from '@/components/motion';
 import { Tooltip } from '@/components/ui/tooltip';
 import { fileUrl } from '@/lib/api';
 import { useBranding } from '@/lib/branding';
+import { usePendingCount } from '@/lib/approvals';
 import { canSee, NAV } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
@@ -54,6 +55,8 @@ export function SidebarNav({
 }) {
   const pathname = usePathname();
   const { can } = useAuth();
+  const { data: pending = 0 } = usePendingCount();
+  const badges = { pendingApprovals: pending };
 
   return (
     <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
@@ -89,6 +92,9 @@ export function SidebarNav({
                       />
                     )}
                     <Icon className={cn('relative z-10 size-[18px] shrink-0', active && 'text-primary')} />
+                    {item.badge && badges[item.badge] > 0 && collapsed && (
+                      <span className="absolute top-1 right-1 z-10 size-2 rounded-full bg-primary" />
+                    )}
                     {!collapsed && (
                       <motion.span
                         className="relative z-10 truncate"
@@ -98,6 +104,11 @@ export function SidebarNav({
                       >
                         {item.label}
                       </motion.span>
+                    )}
+                    {!collapsed && item.badge && badges[item.badge] > 0 && (
+                      <span className="relative z-10 ml-auto rounded-full bg-primary px-1.5 font-mono text-[11px] leading-[18px] text-primary-foreground tabular-nums">
+                        {badges[item.badge]}
+                      </span>
                     )}
                   </Link>
                 </Tooltip>

@@ -5,6 +5,7 @@ import {
   DefaultValuePipe,
   Delete,
   Get,
+  NotFoundException,
   Param,
   ParseBoolPipe,
   ParseIntPipe,
@@ -84,6 +85,13 @@ export class EmployeesController {
   @Permissions('employees.view')
   upcomingEvents(@Query('days', new DefaultValuePipe(30), ParseIntPipe) days: number) {
     return this.service.upcomingEvents(Math.min(Math.max(days, 1), 366));
+  }
+
+  /** Hồ sơ của chính người đăng nhập (không cần quyền xem nhân viên) */
+  @Get('me')
+  async me(@CurrentUser() user: JwtUser) {
+    if (!user.employeeId) throw new NotFoundException('Tài khoản chưa gắn với hồ sơ nhân viên');
+    return this.service.findOne(user.employeeId);
   }
 
   @Get('org-chart')
