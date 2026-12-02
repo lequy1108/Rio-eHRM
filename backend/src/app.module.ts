@@ -18,6 +18,8 @@ import { EmployeesModule } from './modules/employees/employees.module';
 import { HealthController } from './modules/health/health.controller';
 import { PositionsModule } from './modules/positions/positions.module';
 import { RolesModule } from './modules/roles/roles.module';
+import { ApprovalsModule } from './modules/approvals/approvals.module';
+import { NotificationsModule } from './modules/notifications/notifications';
 import { HolidaysModule } from './modules/holidays/holidays';
 import { ContractsModule } from './modules/contracts/contracts.module';
 import { SettingsModule } from './modules/settings/settings.module';
@@ -42,6 +44,8 @@ import { UsersModule } from './modules/users/users.module';
     CatalogsModule,
     ContractsModule,
     HolidaysModule,
+    NotificationsModule,
+    ApprovalsModule,
   ],
   controllers: [HealthController],
   providers: [

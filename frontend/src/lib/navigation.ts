@@ -2,6 +2,8 @@ import {
   Briefcase,
   Building2,
   FileSignature,
+  FileText,
+  Inbox,
   LayoutDashboard,
   ListTree,
   Network,
@@ -19,6 +21,8 @@ export interface NavItem {
   anyOf?: string[];
   /** Từ khoá phụ cho ô tìm kiếm nhanh Ctrl+K */
   keywords?: string;
+  /** Hiện số đếm cạnh menu */
+  badge?: 'pendingApprovals';
 }
 
 export interface NavGroup {
@@ -34,6 +38,13 @@ export const NAV: NavGroup[] = [
   {
     label: 'Tổng quan',
     items: [{ href: '/dashboard', label: 'Bảng điều khiển', icon: LayoutDashboard, keywords: 'dashboard trang chu' }],
+  },
+  {
+    label: 'Phê duyệt',
+    items: [
+      { href: '/approvals', label: 'Chờ tôi duyệt', icon: Inbox, badge: 'pendingApprovals', keywords: 'phe duyet don cho duyet uy quyen' },
+      { href: '/requests', label: 'Đơn của tôi', icon: FileText, keywords: 'don tu de nghi cap nhat thong tin' },
+    ],
   },
   {
     label: 'Nhân sự',
@@ -60,7 +71,7 @@ export const NAV: NavGroup[] = [
         href: '/settings',
         label: 'Cài đặt',
         icon: Settings,
-        anyOf: ['settings.manage', 'roles.manage', 'contracts.manage'],
+        anyOf: ['settings.manage', 'roles.manage', 'contracts.manage', 'approvals.manage'],
         keywords: 'cai dat cau hinh cong ty logo mau email bao mat phan quyen vai tro truong tuy chinh',
       },
     ],

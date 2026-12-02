@@ -27,6 +27,11 @@ export const PERMISSION_GROUPS = [
     ],
   },
   {
+    key: 'approvals',
+    label: 'Phê duyệt',
+    items: [{ key: 'approvals.manage', label: 'Cấu hình luồng duyệt, xem mọi đơn, đặt uỷ quyền cho người khác' }],
+  },
+  {
     key: 'organization',
     label: 'Tổ chức',
     items: [{ key: 'organization.manage', label: 'Thêm, sửa, xoá phòng ban và chức vụ' }],
@@ -72,6 +77,7 @@ export const SYSTEM_ROLES: { code: string; name: string; description: string; pe
       'contracts.manage',
       'organization.manage',
       'catalogs.manage',
+      'approvals.manage',
     ],
   },
   {

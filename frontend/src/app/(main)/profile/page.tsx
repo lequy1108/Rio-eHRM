@@ -2,7 +2,9 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { Briefcase, Building2, Calendar, KeyRound, Mail, Phone, ShieldCheck, User } from 'lucide-react';
+import { Briefcase, Building2, Calendar, KeyRound, Mail, Phone, ShieldCheck, User, UserPen } from 'lucide-react';
+import { useState } from 'react';
+import { ProfileUpdateDialog } from '@/components/approvals/profile-update-dialog';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -58,6 +60,7 @@ export default function ProfilePage() {
   const params = useSearchParams();
   const router = useRouter();
   const tab = params.get('tab') ?? 'info';
+  const [requesting, setRequesting] = useState(false);
 
   const { register, handleSubmit, reset, watch, setError, formState: { errors } } = useForm<PwValues>({
     resolver: zodResolver(pwSchema),
@@ -115,9 +118,16 @@ export default function ProfilePage() {
 
           <TabsContent value="info">
             <Card>
-              <CardHeader>
-                <CardTitle>Thông tin cá nhân</CardTitle>
-                <CardDescription>Muốn sửa thông tin, liên hệ phòng Nhân sự</CardDescription>
+              <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <CardTitle>Thông tin cá nhân</CardTitle>
+                  <CardDescription>Thông tin sai hoặc đã thay đổi thì gửi đề nghị cập nhật, phòng Nhân sự duyệt xong hồ sơ tự cập nhật</CardDescription>
+                </div>
+                {e && (
+                  <Button variant="outline" size="sm" onClick={() => setRequesting(true)}>
+                    <UserPen /> Đề nghị cập nhật
+                  </Button>
+                )}
               </CardHeader>
               <CardContent className="divide-y">
                 <Row icon={Mail} label="Email đăng nhập" value={user.email} />
@@ -174,6 +184,7 @@ export default function ProfilePage() {
           </TabsContent>
         </Tabs>
       </div>
+      <ProfileUpdateDialog open={requesting} onOpenChange={setRequesting} />
     </>
   );
 }
