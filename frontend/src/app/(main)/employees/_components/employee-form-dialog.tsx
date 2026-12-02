@@ -136,14 +136,14 @@ export function EmployeeFormDialog({
     <>
     <InviteResultsDialog results={results} onClose={() => setResults(null)} />
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="sm:max-w-2xl lg:max-w-5xl">
         <DialogHeader>
           <DialogTitle>{isEdit ? `Sửa nhân viên ${employee?.code}` : 'Thêm nhân viên'}</DialogTitle>
           <DialogDescription>Các ô có dấu * là bắt buộc</DialogDescription>
         </DialogHeader>
 
         <DialogBody>
-        <form id="employee-form" onSubmit={handleSubmit((v) => mutation.mutate(v))} className="space-y-5">
+        <form id="employee-form" onSubmit={handleSubmit((v) => mutation.mutate(v))} className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
           <section className="space-y-3">
             <h3 className="text-sm font-medium text-muted-foreground">Thông tin cá nhân</h3>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -177,7 +177,7 @@ export function EmployeeFormDialog({
             </div>
           </section>
 
-          <section className="space-y-3">
+          <section className="space-y-3 border-t pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <h3 className="text-sm font-medium text-muted-foreground">Công việc</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField label="Mã nhân viên" htmlFor="code" error={errors.code?.message} hint={isEdit ? undefined : 'Bỏ trống để tự sinh (NV0001…)'}>

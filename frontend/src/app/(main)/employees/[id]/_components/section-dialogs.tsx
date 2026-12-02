@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { FormField } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
 import { Combobox } from '@/components/ui/combobox';
+import { cn } from '@/lib/utils';
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input, Textarea } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -73,7 +74,10 @@ function SectionDialog<T extends FieldValues>({
   description,
   schema,
   children,
+  wide = false,
 }: {
+  /** Form nhiều ô: hộp thoại rộng hơn, 4 cột trên màn lớn */
+  wide?: boolean;
   open: boolean;
   onOpenChange: (o: boolean) => void;
   employee: Employee;
@@ -108,13 +112,13 @@ function SectionDialog<T extends FieldValues>({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className={wide ? 'sm:max-w-2xl lg:max-w-4xl' : 'sm:max-w-xl'}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
         <DialogBody>
-          <form id="section-form" onSubmit={form.handleSubmit((v) => save.mutate(v))} className="grid gap-4 sm:grid-cols-2">
+          <form id="section-form" onSubmit={form.handleSubmit((v) => save.mutate(v))} className={cn('grid gap-4 sm:grid-cols-2', wide && 'lg:grid-cols-4')}>
             {children(form)}
           </form>
         </DialogBody>
@@ -180,7 +184,7 @@ export function SectionDialogs({
 
   return (
     <>
-      <SectionDialog {...common} open={section === 'personal'} title="Thông tin cá nhân" schema={personalSchema}>
+      <SectionDialog {...common} wide open={section === 'personal'} title="Thông tin cá nhân" schema={personalSchema}>
         {(f) => {
           const err = f.formState.errors;
           return (
@@ -202,7 +206,7 @@ export function SectionDialogs({
               <CatalogField form={f} name="educationLevelId" label="Trình độ học vấn" type="EDUCATION" placeholder="Chọn trình độ" />
               <CatalogField form={f} name="hometownProvinceId" label="Quê quán" type="PROVINCE" placeholder="Chọn tỉnh/thành" />
 
-              <div className="mt-2 border-t pt-4 text-sm font-medium sm:col-span-2">Căn cước công dân</div>
+              <div className="col-span-full mt-2 border-t pt-4 text-sm font-medium">Căn cước công dân</div>
               <FormField label="Số CCCD" htmlFor="identityNumber" error={err.identityNumber?.message} className="sm:col-span-2">
                 <Input id="identityNumber" inputMode="numeric" className="font-mono" aria-invalid={!!err.identityNumber} {...f.register('identityNumber')} />
               </FormField>
@@ -213,7 +217,7 @@ export function SectionDialogs({
                 <Input id="identityIssuedPlace" placeholder="Bộ Công an" {...f.register('identityIssuedPlace')} />
               </FormField>
 
-              <div className="mt-2 border-t pt-4 text-sm font-medium sm:col-span-2">Địa chỉ</div>
+              <div className="col-span-full mt-2 border-t pt-4 text-sm font-medium">Địa chỉ</div>
               <FormField label="Thường trú" htmlFor="permanentAddress" className="sm:col-span-2">
                 <Textarea id="permanentAddress" rows={2} {...f.register('permanentAddress')} />
               </FormField>
