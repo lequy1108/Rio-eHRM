@@ -2,6 +2,7 @@
 
 import { X } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
+import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export const Dialog = DialogPrimitive.Root;
@@ -11,8 +12,14 @@ export const DialogClose = DialogPrimitive.Close;
 export function DialogContent({
   className,
   children,
+  dismissible = false,
+  onInteractOutside,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content>) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** Cho phép bấm ra ngoài để đóng. Mặc định tắt để không mất dữ liệu đang nhập; vẫn đóng bằng nút ✕, Huỷ hoặc phím Esc */
+  dismissible?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="overlay fixed inset-0 z-50 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in" />
@@ -23,6 +30,20 @@ export function DialogContent({
           'shadow-2xl shadow-black/20 data-[state=closed]:animate-sheet-out data-[state=open]:animate-sheet-in',
           className,
         )}
+        ref={ref}
+        onInteractOutside={(e) => {
+          onInteractOutside?.(e);
+          if (dismissible || e.defaultPrevented) return;
+          e.preventDefault();
+          // Nhún nhẹ để người dùng biết hộp thoại vẫn đang mở
+          const el = ref.current;
+          if (el && e.type === 'dismissableLayer.pointerDownOutside') {
+            el.classList.remove('animate-nudge');
+            void el.offsetWidth;
+            el.classList.add('animate-nudge');
+          }
+        }}
+        onAnimationEnd={(e) => e.animationName === 'nudge' && e.currentTarget.classList.remove('animate-nudge')}
         {...props}
       >
         {children}

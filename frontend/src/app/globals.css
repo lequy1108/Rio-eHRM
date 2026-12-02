@@ -69,6 +69,7 @@
   --animate-fade-in: fade-in 240ms var(--ease-apple);
   --animate-fade-out: fade-out 180ms ease-in;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-nudge: nudge 260ms var(--ease-apple);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -127,6 +128,17 @@
 }
 
 /* ---------- Keyframes ---------- */
+/* Bấm ra ngoài hộp thoại: phóng nhẹ rồi trở lại (dùng thuộc tính scale, không đụng translate căn giữa) */
+@keyframes nudge {
+  0%,
+  100% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.012;
+  }
+}
+
 @keyframes sheet-in {
   from {
     opacity: 0;

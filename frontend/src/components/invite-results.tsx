@@ -46,7 +46,7 @@ export function InviteResultsDialog({ results, onClose }: { results: InviteResul
   const skipped = list.filter((r) => r.status === 'skipped');
   return (
     <Dialog open={!!results} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-xl">
+      <DialogContent className="max-w-xl" dismissible>
         <DialogHeader>
           <DialogTitle>Kết quả gửi lời mời</DialogTitle>
           <DialogDescription>

@@ -169,7 +169,7 @@ export function ContractFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-2xl lg:max-w-5xl">
         <DialogHeader>
           <DialogTitle>{isEdit ? `Sửa hợp đồng ${contract!.contractNumber}` : renewFrom ? 'Gia hạn / tái ký hợp đồng' : 'Tạo hợp đồng'}</DialogTitle>
           {renewFrom && (
@@ -180,7 +180,10 @@ export function ContractFormDialog({
           )}
         </DialogHeader>
         <DialogBody>
-          <form id="contract-form" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+          <form id="contract-form" onSubmit={submit} className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
+            {/* Cột trái: thông tin hợp đồng. Cột phải: lương, người ký. Màn hẹp thì xếp chồng */}
+            <section className="grid content-start gap-4 sm:grid-cols-2">
+            <h3 className="text-sm font-medium text-muted-foreground sm:col-span-2">Thông tin hợp đồng</h3>
             {!isEdit && !renewFrom && !employee && (
               <FormField label="Nhân viên" required error={errors.employeeId} className="sm:col-span-2">
                 <EmployeePicker
@@ -251,7 +254,10 @@ export function ContractFormDialog({
               <Input id="workLocation" value={f.workLocation} onChange={(e) => set({ workLocation: e.target.value })} />
             </FormField>
 
-            <div className="mt-2 border-t pt-4 text-sm font-medium sm:col-span-2">Lương và phụ cấp</div>
+            </section>
+
+            <section className="grid content-start gap-4 border-t pt-6 sm:grid-cols-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <h3 className="text-sm font-medium text-muted-foreground sm:col-span-2">Lương và phụ cấp</h3>
             <FormField
               label="Lương cơ bản / tháng"
               htmlFor="baseSalary"
@@ -273,7 +279,7 @@ export function ContractFormDialog({
               </p>
             )}
 
-            <div className="mt-2 border-t pt-4 text-sm font-medium sm:col-span-2">Người ký phía công ty</div>
+            <h3 className="mt-2 border-t pt-4 text-sm font-medium text-muted-foreground sm:col-span-2">Người ký phía công ty</h3>
             <FormField label="Họ tên" htmlFor="signerName" hint="Bỏ trống thì dùng người đại diện trong Cài đặt">
               <Input id="signerName" value={f.signerName} onChange={(e) => set({ signerName: e.target.value })} />
             </FormField>
@@ -283,6 +289,7 @@ export function ContractFormDialog({
             <FormField label="Ghi chú" htmlFor="note" className="sm:col-span-2">
               <Textarea id="note" rows={2} value={f.note} onChange={(e) => set({ note: e.target.value })} />
             </FormField>
+            </section>
           </form>
         </DialogBody>
         <DialogFooter>
