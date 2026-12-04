@@ -123,6 +123,7 @@ export interface PublicSettings {
   loginSubtitle: string;
   logoUrl: string;
   faviconUrl: string;
+  loginImageUrl?: string;
   password: { minLength: number; requireUpper: boolean; requireNumber: boolean; requireSymbol: boolean };
 }
 

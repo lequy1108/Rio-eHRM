@@ -16,6 +16,7 @@ export const DEFAULT_BRANDING: PublicSettings = {
   loginSubtitle: 'Dùng email công ty mà quản trị viên đã cấp',
   logoUrl: '',
   faviconUrl: '',
+  loginImageUrl: '',
   password: { minLength: 8, requireUpper: false, requireNumber: true, requireSymbol: false },
 };
 

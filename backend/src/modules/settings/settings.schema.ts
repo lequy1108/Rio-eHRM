@@ -93,6 +93,8 @@ export class BrandingSettings {
   /** Đường dẫn ảnh, chỉ đổi qua API tải ảnh */
   @IsOptional() @IsString() logoUrl!: string;
   @IsOptional() @IsString() faviconUrl!: string;
+  /** Ảnh nửa trái trang đăng nhập; trống thì dùng hình minh hoạ mặc định */
+  @IsOptional() @IsString() loginImageUrl!: string;
 }
 
 export class EmployeeSettings {
@@ -208,6 +210,7 @@ export const SETTING_DEFAULTS: SettingsMap = {
     appUrl: '',
     logoUrl: '',
     faviconUrl: '',
+    loginImageUrl: '',
   },
   employee: {
     codePrefix: 'NV',

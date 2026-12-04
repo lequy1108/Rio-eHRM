@@ -36,7 +36,7 @@ function ImageSlot({
   hint,
   url,
 }: {
-  kind: 'logo' | 'favicon';
+  kind: 'logo' | 'favicon' | 'loginImage';
   label: string;
   hint: string;
   url?: string;
@@ -56,13 +56,18 @@ function ImageSlot({
     mutationFn: () => api(`/settings/branding/${kind}`, { method: 'DELETE' }),
     onSuccess: () => done(`Đã dùng lại ${label.toLowerCase()} mặc định`),
   });
-  const src = fileUrl(url) ?? (kind === 'logo' ? '/logo.png' : '/favicon.ico');
+  const src = fileUrl(url) ?? (kind === 'logo' ? '/logo.png' : kind === 'favicon' ? '/favicon.ico' : null);
+  const wide = kind === 'loginImage';
 
   return (
     <div className="flex items-center gap-4">
-      <div className="grid size-16 shrink-0 place-items-center rounded-xl border bg-muted/40">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" className={cn('object-contain', kind === 'logo' ? 'size-12' : 'size-8')} />
+      <div className={cn('grid shrink-0 place-items-center overflow-hidden rounded-xl bg-muted/60', wide ? 'h-16 w-24' : 'size-16')}>
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt="" className={cn(wide ? 'size-full object-cover' : 'object-contain', kind === 'logo' ? 'size-12' : kind === 'favicon' && 'size-8')} />
+        ) : (
+          <ImageUp className="size-5 text-muted-foreground" />
+        )}
       </div>
       <div className="grid gap-1.5">
         <div className="text-sm font-medium">{label}</div>
@@ -86,7 +91,7 @@ function ImageSlot({
             const f = e.target.files?.[0];
             e.target.value = '';
             if (!f) return;
-            if (f.size > 2 * 1024 * 1024) return toast.error('Ảnh tối đa 2 MB');
+            if (f.size > (wide ? 5 : 2) * 1024 * 1024) return toast.error(`Ảnh tối đa ${wide ? 5 : 2} MB`);
             up.mutate(f);
           }}
         />
@@ -100,7 +105,7 @@ export default function BrandingSettingsPage() {
   const save = useSaveSettings('branding');
   const form = useForm<Values>({ resolver: zodResolver(schema) });
   const { register, handleSubmit, watch, setValue, formState: { errors, isDirty } } = form;
-  const saved = data?.branding as (Partial<Values> & Values & { logoUrl: string; faviconUrl: string }) | undefined;
+  const saved = data?.branding as (Partial<Values> & Values & { logoUrl: string; faviconUrl: string; loginImageUrl?: string }) | undefined;
   const initial = useMemo(
     () =>
       saved && {
@@ -120,9 +125,15 @@ export default function BrandingSettingsPage() {
 
   return (
     <div className="grid gap-6">
-      <SettingsCard title="Logo và biểu tượng" description="PNG, JPG, WEBP hoặc ICO, tối đa 2 MB. Nên dùng ảnh vuông, nền trong suốt" loading={isLoading} className="sm:grid-cols-2">
+      <SettingsCard title="Logo và hình ảnh" description="PNG, JPG, WEBP hoặc ICO. Logo và biểu tượng nên là ảnh vuông, nền trong suốt" loading={isLoading} className="sm:grid-cols-2">
         <ImageSlot kind="logo" label="Logo" hint="Hiện ở menu, trang đăng nhập, thẻ nhân viên" url={saved?.logoUrl} />
         <ImageSlot kind="favicon" label="Biểu tượng tab" hint="Hiện trên tab trình duyệt, nên 64×64" url={saved?.faviconUrl} />
+        <ImageSlot
+          kind="loginImage"
+          label="Ảnh trang đăng nhập"
+          hint="Ảnh nửa trái trang đăng nhập (văn phòng, đội ngũ…), ảnh ngang khoảng 1600×1200, tối đa 5 MB. Trống thì dùng hình minh hoạ"
+          url={saved?.loginImageUrl}
+        />
       </SettingsCard>
 
       <form id="branding-form" onSubmit={handleSubmit((v) => save.mutate(v, { onSuccess: () => form.reset(v) }))}>

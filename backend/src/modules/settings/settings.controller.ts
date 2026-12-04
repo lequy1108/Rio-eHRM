@@ -28,6 +28,9 @@ class TestMailDto {
 
 const BRANDING_IMAGE = ['image/png', 'image/jpeg', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon'];
 
+/** Ảnh thương hiệu admin tải lên: logo, biểu tượng tab, ảnh trang đăng nhập */
+const IMAGE_KINDS = ['logo', 'favicon', 'loginImage'];
+
 @ApiTags('Settings')
 @Controller('settings')
 export class SettingsController {
@@ -76,10 +79,11 @@ export class SettingsController {
   @ApiBearerAuth()
   @Post('branding/:kind')
   @Permissions('settings.manage')
-  @UseInterceptors(FileInterceptor('file', uploadOptions({ folder: 'branding', types: BRANDING_IMAGE, maxSizeMB: 2 })))
+  @UseInterceptors(FileInterceptor('file', uploadOptions({ folder: 'branding', types: BRANDING_IMAGE, maxSizeMB: 5 })))
   async uploadImage(@Param('kind') kind: string, @UploadedFile() file?: Express.Multer.File) {
-    if (kind !== 'logo' && kind !== 'favicon') throw new BadRequestException('Loại ảnh không hợp lệ');
+    if (!IMAGE_KINDS.includes(kind)) throw new BadRequestException('Loại ảnh không hợp lệ');
     if (!file) throw new BadRequestException('Vui lòng chọn ảnh');
+    if (kind !== 'loginImage' && file.size > 2 * 1024 * 1024) throw new BadRequestException('Logo và biểu tượng tối đa 2 MB');
     const url = publicPath('branding', file.filename);
     await this.settings.update('branding', { [`${kind}Url`]: url });
     return this.settings.publicInfo();
@@ -89,7 +93,7 @@ export class SettingsController {
   @Delete('branding/:kind')
   @Permissions('settings.manage')
   async removeImage(@Param('kind') kind: string) {
-    if (kind !== 'logo' && kind !== 'favicon') throw new BadRequestException('Loại ảnh không hợp lệ');
+    if (!IMAGE_KINDS.includes(kind)) throw new BadRequestException('Loại ảnh không hợp lệ');
     await this.settings.update('branding', { [`${kind}Url`]: '' });
     return this.settings.publicInfo();
   }
