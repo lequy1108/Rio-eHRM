@@ -39,7 +39,7 @@ export function PageHeader({
       </nav>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[28px] leading-tight font-medium">{title}</h1>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{title}</h1>
           {description && <div className="mt-1 text-sm text-muted-foreground">{description}</div>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

@@ -57,10 +57,10 @@ export function NotificationBell() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative" aria-label={unread ? `${unread} thông báo chưa đọc` : 'Thông báo'}>
+        <Button variant="outline" size="icon" className="relative size-11 rounded-xl bg-card" aria-label={unread ? `${unread} thông báo chưa đọc` : 'Thông báo'}>
           <Bell />
           {unread > 0 && (
-            <span className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 font-mono text-[10px] leading-none text-white tabular-nums">
+            <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 font-mono text-[10px] leading-none text-white tabular-nums">
               {unread > 99 ? '99+' : unread}
             </span>
           )}

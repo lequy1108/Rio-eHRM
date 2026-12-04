@@ -82,8 +82,17 @@ export function HeadcountChart({ data }: { data: TrendPoint[] }) {
       >
         <defs>
           <linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--tone-violet)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="hc-line" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stopColor="var(--tone-cyan)" />
+            <stop offset="60%" stopColor="var(--primary)" />
+            <stop offset="100%" stopColor="var(--tone-violet)" />
+          </linearGradient>
+          <linearGradient id="hc-bar" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="var(--tone-pink)" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="var(--tone-orange)" stopOpacity="0.5" />
           </linearGradient>
         </defs>
 
@@ -115,13 +124,14 @@ export function HeadcountChart({ data }: { data: TrendPoint[] }) {
               width={12}
               height={geo.barH(d.hires)}
               rx={3}
-              className={cn('fill-foreground/12', i === active && 'fill-foreground/25')}
+              fill="url(#hc-bar)"
+              opacity={i === active ? 1 : 0.55}
             />
           ) : null,
         )}
 
         <path d={geo.area} fill="url(#hc-area)" />
-        <path d={geo.line} fill="none" stroke="var(--primary)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+        <path d={geo.line} fill="none" stroke="url(#hc-line)" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
 
         {/* Điểm đang xem */}
         <line
@@ -163,10 +173,10 @@ export function HeadcountChart({ data }: { data: TrendPoint[] }) {
 
       <div className="flex items-center gap-4 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-3 rounded-full bg-primary" /> Tổng nhân sự cuối tháng
+          <span className="h-1 w-3 rounded-full bg-gradient-to-r from-tone-cyan to-tone-violet" /> Tổng nhân sự cuối tháng
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-[2px] bg-foreground/15" /> Người vào làm trong tháng
+          <span className="size-2 rounded-[2px] bg-tone-pink" /> Người vào làm trong tháng
         </span>
       </div>
     </div>

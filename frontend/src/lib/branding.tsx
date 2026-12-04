@@ -58,9 +58,10 @@ function luminance(hex: string) {
 /** CSS ghi đè màu chủ đạo cho cả giao diện sáng và tối */
 export function primaryCss(hex: string) {
   const fg = luminance(hex) > 0.45 ? 'oklch(0.2 0.02 265)' : 'oklch(0.985 0 0)';
-  const darkHex = `color-mix(in oklch, ${hex} 78%, white)`;
+  // Giao diện tối: sáng hơn một chút để nổi trên nền xanh đêm, chữ trên nút vẫn giữ như giao diện sáng
+  const darkHex = `color-mix(in oklch, ${hex} 86%, white)`;
   return `:root{--primary:${hex};--primary-foreground:${fg};--ring:color-mix(in oklch, ${hex} 70%, white);--accent:color-mix(in oklch, ${hex} 7%, white);--accent-foreground:color-mix(in oklch, ${hex} 80%, black)}
-.dark{--primary:${darkHex};--primary-foreground:oklch(0.15 0.02 265);--ring:color-mix(in oklch, ${hex} 60%, black);--accent:color-mix(in oklch, ${hex} 22%, oklch(0.2 0.01 265));--accent-foreground:color-mix(in oklch, ${hex} 30%, white)}`;
+.dark{--primary:${darkHex};--primary-foreground:${fg};--ring:color-mix(in oklch, ${hex} 60%, black);--accent:color-mix(in oklch, ${hex} 22%, oklch(0.21 0.036 268));--accent-foreground:color-mix(in oklch, ${hex} 30%, white)}`;
 }
 
 /**

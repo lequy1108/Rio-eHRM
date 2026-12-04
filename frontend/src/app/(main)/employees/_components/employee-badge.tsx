@@ -48,21 +48,26 @@ export function EmployeeBadge({
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="relative mx-auto w-full max-w-[320px] rounded-2xl border bg-card p-5 pt-7 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-12px_rgb(0_0_0/0.12)]">
+    <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-2xl border bg-card p-5 pt-7 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-12px_rgb(0_0_0/0.12)]">
+      {/* Dải màu đầu thẻ, ảnh đè lên nửa dưới */}
+      <div className="absolute inset-x-0 top-0 h-32 overflow-hidden bg-gradient-to-br from-primary to-tone-violet">
+        <span className="absolute -top-10 -right-10 size-36 rounded-full border-[18px] border-white/10" />
+        <span className="absolute -bottom-12 left-6 size-24 rounded-full bg-white/10 blur-xl" />
+      </div>
       {/* Lỗ đeo dây */}
-      <div className="absolute top-3 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]" />
+      <div className="absolute top-3 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-black/25 shadow-[inset_0_1px_2px_rgb(0_0_0/0.2)]" />
 
-      <div className="flex items-center justify-between">
+      <div className="relative flex items-center justify-between text-primary-foreground">
         <div className="flex items-center gap-2 text-sm font-medium">
-          <LogoMark className="size-5" />
+          <LogoMark className="size-5 rounded" />
           <AppName />
         </div>
-        <span className="text-xs text-muted-foreground">Thẻ nhân viên</span>
+        <span className="text-xs text-primary-foreground/75">Thẻ nhân viên</span>
       </div>
 
-      <div className="mt-5 flex flex-col items-center text-center">
+      <div className="relative mt-5 flex flex-col items-center text-center">
         <div className="relative">
-          <Avatar name={e.fullName} src={fileUrl(e.avatarUrl)} className="size-24 rounded-2xl text-xl" />
+          <Avatar name={e.fullName} src={fileUrl(e.avatarUrl)} className="size-24 rounded-2xl text-xl ring-4 ring-card" />
           {canEdit && onAvatar && (
             <>
               <button

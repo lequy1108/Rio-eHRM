@@ -31,8 +31,8 @@ export function UserMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="pressable flex items-center gap-2.5 rounded-lg p-1 pr-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50">
-        <Avatar name={name} src={fileUrl(user.employee?.avatarUrl)} className="size-8" />
+      <DropdownMenuTrigger className="pressable flex h-11 items-center gap-2.5 rounded-xl p-1 pr-3 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50">
+        <Avatar name={name} src={fileUrl(user.employee?.avatarUrl)} className="size-9 rounded-xl" />
         <div className="hidden text-left sm:block">
           <div className="max-w-40 truncate text-sm font-medium leading-tight">{name}</div>
           <div className="text-xs text-muted-foreground">{user.role?.name ?? 'Chưa có vai trò'}</div>

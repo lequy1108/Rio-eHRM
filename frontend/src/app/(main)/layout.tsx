@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Forbidden } from '@/components/forbidden';
 import { CommandMenu } from '@/components/layout/command-menu';
-import { Logo, Sidebar, SidebarNav } from '@/components/layout/sidebar';
+import { Logo, Sidebar, SidebarNav, SidebarSpotlight } from '@/components/layout/sidebar';
 import { NotificationBell } from '@/components/layout/notification-bell';
 import { UserMenu } from '@/components/layout/user-menu';
 import { Button } from '@/components/ui/button';
@@ -63,11 +63,12 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <Logo />
           </div>
           <SidebarNav layoutId="sidebar-active-mobile" onNavigate={() => setMobileOpen(false)} />
+          <SidebarSpotlight />
         </SheetContent>
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b bg-card/70 px-4 backdrop-blur-xl backdrop-saturate-150 lg:px-6">
+        <header className="sticky top-0 z-30 flex h-20 items-center gap-3 bg-background/75 px-4 backdrop-blur-xl backdrop-saturate-150 lg:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)}>
             <Menu />
             <span className="sr-only">Mở menu</span>
@@ -80,9 +81,9 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
           <button
             onClick={() => setCommandOpen(true)}
-            className="pressable flex h-9 w-full max-w-sm items-center gap-2 rounded-lg border bg-background/60 px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="pressable flex h-11 w-full max-w-md items-center gap-3 rounded-xl border bg-card px-4 text-sm text-muted-foreground hover:border-primary/30 hover:text-foreground"
           >
-            <Search className="size-4" />
+            <Search className="size-[18px]" />
             <span className="flex-1 truncate text-left">Tìm kiếm…</span>
             <kbd className="hidden rounded border bg-muted px-1.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
           </button>
@@ -93,7 +94,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6">
+        <main className="flex-1 p-4 pt-2 lg:px-8 lg:pb-8">
           <Suspense>{allowed ? children : <Forbidden />}</Suspense>
         </main>
       </div>

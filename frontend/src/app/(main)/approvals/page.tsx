@@ -68,7 +68,7 @@ export default function ApprovalsPage() {
           <TabsList>
             <TabsTrigger value="pending">
               Chờ tôi duyệt
-              {!!count && <span className="rounded-full bg-primary px-1.5 font-mono text-[11px] leading-4 text-primary-foreground tabular-nums">{count}</span>}
+              {!!count && <span className="rounded-full bg-destructive px-1.5 font-mono text-[11px] leading-4 text-white tabular-nums">{count}</span>}
             </TabsTrigger>
             <TabsTrigger value="all">Tất cả đơn</TabsTrigger>
           </TabsList>
