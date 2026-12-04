@@ -81,7 +81,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
           <button
             onClick={() => setCommandOpen(true)}
-            className="pressable flex h-11 w-full max-w-md items-center gap-3 rounded-xl border bg-card px-4 text-sm text-muted-foreground hover:border-primary/30 hover:text-foreground"
+            className="pressable flex h-11 w-full max-w-md items-center gap-3 rounded-xl bg-card px-4 text-sm text-muted-foreground ring-1 ring-transparent hover:text-foreground hover:ring-primary/30"
           >
             <Search className="size-[18px]" />
             <span className="flex-1 truncate text-left">Tìm kiếm…</span>

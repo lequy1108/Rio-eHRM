@@ -117,7 +117,7 @@ export default function DashboardPage() {
               {pending > 0 && (
                 <>
                   {' · '}
-                  <span className="font-medium text-primary-foreground">{pending} đơn</span> đang chờ bạn duyệt
+                  <span className="font-medium text-foreground">{pending} đơn</span> đang chờ bạn duyệt
                 </>
               )}
             </>

@@ -161,7 +161,7 @@ export function CalendarRail() {
           list.map((a, i) => {
             const k = KIND[a.kind];
             const body = (
-              <div className="lift flex items-center gap-3 rounded-2xl border bg-card px-4 py-3">
+              <div className="lift flex items-center gap-3 rounded-2xl bg-card px-4 py-3">
                 <span className={cn('tone-chip grid size-10 shrink-0 place-items-center rounded-xl', k.tone)}>
                   <k.icon className="size-[18px]" />
                 </span>

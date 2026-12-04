@@ -20,36 +20,33 @@ export function greeting(d = new Date()) {
   return h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
 }
 
-/** Băng chào đầu trang, nền màu thương hiệu với hoạ tiết vòng tròn */
+/** Băng chào đầu trang: cùng màu thẻ, hoạ tiết vòng tròn rất nhạt */
 export function GreetingBanner({ name, line, children }: { name: string; line: ReactNode; children?: ReactNode }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-[color-mix(in_oklab,var(--primary)_55%,var(--tone-violet))] to-tone-violet p-6 text-primary-foreground sm:p-8">
-      <svg className="pointer-events-none absolute -top-16 right-0 h-[140%] opacity-90" viewBox="0 0 400 400" fill="none" aria-hidden>
-        <circle cx="300" cy="200" r="170" stroke="white" strokeOpacity=".08" strokeWidth="40" />
-        <circle cx="300" cy="200" r="95" stroke="white" strokeOpacity=".12" strokeWidth="2" />
-        <circle cx="300" cy="200" r="55" fill="white" fillOpacity=".08" />
-        <circle cx="160" cy="90" r="6" fill="white" fillOpacity=".5" />
-        <circle cx="210" cy="320" r="4" fill="white" fillOpacity=".4" />
-        <circle cx="370" cy="60" r="10" fill="white" fillOpacity=".25" />
+    <div className="relative overflow-hidden rounded-2xl bg-card p-6 shadow-[0_1px_2px_rgb(0_0_0/0.03),0_8px_24px_-12px_rgb(30_40_90/0.08)] sm:p-7 dark:shadow-none">
+      <svg className="pointer-events-none absolute -top-16 right-0 h-[150%] text-foreground" viewBox="0 0 400 400" fill="none" aria-hidden>
+        <circle cx="300" cy="200" r="170" stroke="currentColor" strokeOpacity=".03" strokeWidth="40" />
+        <circle cx="300" cy="200" r="95" stroke="currentColor" strokeOpacity=".05" strokeWidth="2" />
+        <circle cx="300" cy="200" r="55" fill="currentColor" fillOpacity=".03" />
       </svg>
-      <div className="relative max-w-xl space-y-2">
-        <p className="text-sm text-primary-foreground/75">{greeting()},</p>
-        <h1 className="text-[28px] leading-tight font-semibold tracking-tight sm:text-[32px]">{name}</h1>
-        <p className="text-sm text-primary-foreground/80">{line}</p>
+      <div className="relative max-w-xl space-y-1.5">
+        <p className="text-sm text-muted-foreground">{greeting()},</p>
+        <h1 className="text-[26px] leading-tight font-semibold tracking-tight">{name}</h1>
+        <p className="text-sm text-muted-foreground">{line}</p>
       </div>
       {children && <div className="relative mt-5 flex flex-wrap gap-2">{children}</div>}
     </div>
   );
 }
 
-/** Nút trắng nằm trên băng màu */
+/** Nút trong băng chào */
 export function BannerAction({ href, icon: Icon, children, primary }: { href: string; icon: LucideIcon; children: ReactNode; primary?: boolean }) {
   return (
     <Link
       href={href}
       className={cn(
         'pressable inline-flex h-9 items-center gap-2 rounded-xl px-3.5 text-sm font-medium',
-        primary ? 'bg-white text-primary hover:bg-white/90' : 'bg-white/15 text-primary-foreground ring-1 ring-white/25 hover:bg-white/25',
+        primary ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'bg-muted text-foreground hover:bg-muted/70',
       )}
     >
       <Icon className="size-4" /> {children}
