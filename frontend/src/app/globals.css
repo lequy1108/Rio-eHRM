@@ -6,57 +6,77 @@
 
 /* Bảng màu theo chuẩn shadcn/ui. Đổi màu chủ đạo ở biến --primary */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.985 0.002 247);
-  --foreground: oklch(0.21 0.03 265);
+  --radius: 0.75rem;
+  --background: oklch(0.972 0.006 265);
+  --foreground: oklch(0.21 0.035 268);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.03 265);
+  --card-foreground: oklch(0.21 0.035 268);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.03 265);
-  /* Màu xanh của logo (#0049EA) */
+  --popover-foreground: oklch(0.21 0.035 268);
+  /* Màu xanh của logo (#0049EA); admin đổi được ở Cài đặt → Giao diện */
   --primary: oklch(0.492 0.248 263);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.965 0.007 247);
-  --secondary-foreground: oklch(0.25 0.03 265);
-  --muted: oklch(0.965 0.007 247);
-  --muted-foreground: oklch(0.55 0.025 257);
-  --accent: oklch(0.955 0.02 255);
+  --secondary: oklch(0.955 0.01 265);
+  --secondary-foreground: oklch(0.25 0.035 268);
+  --muted: oklch(0.955 0.01 265);
+  --muted-foreground: oklch(0.54 0.03 262);
+  --accent: oklch(0.95 0.025 260);
   --accent-foreground: oklch(0.4 0.2 263);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.6 0.15 155);
-  --warning: oklch(0.75 0.15 75);
-  --border: oklch(0.92 0.01 255);
-  --input: oklch(0.88 0.012 255);
+  --warning: oklch(0.72 0.16 65);
+  --border: oklch(0.915 0.012 265);
+  --input: oklch(0.885 0.015 265);
   --ring: oklch(0.6 0.2 263);
   --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.4 0.03 260);
+  --sidebar-foreground: oklch(0.45 0.03 262);
+  /* Bảng màu nhấn cho icon, biểu đồ, lịch: mỗi màu một ý nghĩa */
+  --tone-blue: oklch(0.56 0.2 260);
+  --tone-violet: oklch(0.55 0.21 293);
+  --tone-pink: oklch(0.6 0.21 2);
+  --tone-orange: oklch(0.64 0.18 42);
+  --tone-green: oklch(0.6 0.14 160);
+  --tone-amber: oklch(0.7 0.15 75);
+  --tone-cyan: oklch(0.62 0.12 215);
+  --glow-a: oklch(0.6 0.2 270 / 0%);
+  --glow-b: oklch(0.6 0.2 300 / 0%);
 }
 
+/* Giao diện tối: nền xanh đêm, thẻ nổi nhẹ, màu nhấn sáng hơn */
 .dark {
-  --background: oklch(0.16 0.015 265);
-  --foreground: oklch(0.96 0.005 250);
-  --card: oklch(0.2 0.018 265);
-  --card-foreground: oklch(0.96 0.005 250);
-  --popover: oklch(0.21 0.018 265);
-  --popover-foreground: oklch(0.96 0.005 250);
-  --primary: oklch(0.64 0.2 263);
-  --primary-foreground: oklch(0.15 0.02 265);
-  --secondary: oklch(0.26 0.02 265);
-  --secondary-foreground: oklch(0.96 0.005 250);
-  --muted: oklch(0.25 0.018 265);
-  --muted-foreground: oklch(0.7 0.02 257);
-  --accent: oklch(0.28 0.04 262);
-  --accent-foreground: oklch(0.9 0.05 262);
-  --destructive: oklch(0.65 0.2 25);
+  --background: oklch(0.165 0.032 268);
+  --foreground: oklch(0.965 0.006 265);
+  --card: oklch(0.212 0.036 268);
+  --card-foreground: oklch(0.965 0.006 265);
+  --popover: oklch(0.23 0.038 268);
+  --popover-foreground: oklch(0.965 0.006 265);
+  --primary: oklch(0.63 0.21 260);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.26 0.038 268);
+  --secondary-foreground: oklch(0.965 0.006 265);
+  --muted: oklch(0.255 0.036 268);
+  --muted-foreground: oklch(0.7 0.03 265);
+  --accent: oklch(0.28 0.05 265);
+  --accent-foreground: oklch(0.92 0.04 262);
+  --destructive: oklch(0.66 0.21 22);
   --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.7 0.15 155);
-  --warning: oklch(0.8 0.14 80);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.15 262);
-  --sidebar: oklch(0.19 0.017 265);
-  --sidebar-foreground: oklch(0.75 0.02 257);
+  --success: oklch(0.72 0.15 158);
+  --warning: oklch(0.8 0.15 75);
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 11%);
+  --ring: oklch(0.63 0.18 260);
+  --sidebar: oklch(0.165 0.032 268);
+  --sidebar-foreground: oklch(0.72 0.03 265);
+  --tone-blue: oklch(0.68 0.18 258);
+  --tone-violet: oklch(0.7 0.18 295);
+  --tone-pink: oklch(0.72 0.19 2);
+  --tone-orange: oklch(0.74 0.17 45);
+  --tone-green: oklch(0.74 0.15 160);
+  --tone-amber: oklch(0.82 0.15 80);
+  --tone-cyan: oklch(0.78 0.12 210);
+  --glow-a: oklch(0.55 0.2 265 / 16%);
+  --glow-b: oklch(0.55 0.22 300 / 12%);
 }
 
 @theme inline {
@@ -97,6 +117,33 @@
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-tone-blue: var(--tone-blue);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-pink: var(--tone-pink);
+  --color-tone-orange: var(--tone-orange);
+  --color-tone-green: var(--tone-green);
+  --color-tone-amber: var(--tone-amber);
+  --color-tone-cyan: var(--tone-cyan);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/* Ô icon có màu: đặt màu bằng lớp tone-*, ví dụ <span class="tone-chip tone-blue"> */
+.tone-blue { --tone: var(--tone-blue); }
+.tone-violet { --tone: var(--tone-violet); }
+.tone-pink { --tone: var(--tone-pink); }
+.tone-orange { --tone: var(--tone-orange); }
+.tone-green { --tone: var(--tone-green); }
+.tone-amber { --tone: var(--tone-amber); }
+.tone-cyan { --tone: var(--tone-cyan); }
+@utility tone-chip {
+  background-color: color-mix(in oklab, var(--tone, var(--primary)) 16%, var(--card));
+  color: var(--tone, var(--primary));
+}
+@utility tone-text {
+  color: var(--tone, var(--primary));
+}
+@utility tone-bg {
+  background-color: var(--tone, var(--primary));
 }
 
 @layer base {
@@ -110,6 +157,11 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    /* Quầng sáng rất nhẹ ở hai góc, chỉ thấy ở giao diện tối */
+    background-image:
+      radial-gradient(60rem 40rem at 100% -10%, var(--glow-b), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 110%, var(--glow-a), transparent 60%);
+    background-attachment: fixed;
   }
   /* Đổi màu êm khi hover/focus cho mọi phần tử tương tác */
   a,

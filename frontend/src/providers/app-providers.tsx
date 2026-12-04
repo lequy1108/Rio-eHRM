@@ -27,7 +27,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       {/* reducedMotion="user": tôn trọng tuỳ chọn "Giảm chuyển động" của hệ điều hành */}
       <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>

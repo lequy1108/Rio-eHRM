@@ -31,7 +31,7 @@ export function Tabs({ value, defaultValue, onValueChange, ...props }: React.Com
 export function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn('inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 text-muted-foreground', className)}
+      className={cn('inline-flex h-11 items-center gap-1 rounded-xl border bg-card p-1 text-muted-foreground', className)}
       {...props}
     />
   );
@@ -44,8 +44,8 @@ export function TabsTrigger({ className, children, value, ...props }: React.Comp
     <TabsPrimitive.Trigger
       value={value}
       className={cn(
-        'relative inline-flex h-7 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap outline-none',
-        'hover:text-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground',
+        'relative inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap outline-none',
+        'hover:text-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-primary-foreground',
         className,
       )}
       {...props}
@@ -54,7 +54,7 @@ export function TabsTrigger({ className, children, value, ...props }: React.Comp
         <motion.span
           layoutId={`tab-pill-${ctx.id}`}
           transition={spring}
-          className="absolute inset-0 z-0 rounded-md bg-card shadow-sm ring-1 ring-black/5"
+          className="absolute inset-0 z-0 rounded-lg bg-primary shadow-sm"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-1.5">{children}</span>

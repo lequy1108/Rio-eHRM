@@ -9,7 +9,7 @@ export function Table({ className, ...props }: React.ComponentProps<'table'>) {
 }
 
 export const TableHeader = ({ className, ...props }: React.ComponentProps<'thead'>) => (
-  <thead className={cn('bg-muted/50 [&_tr]:border-b', className)} {...props} />
+  <thead className={cn('bg-muted/40 [&_tr]:border-b', className)} {...props} />
 );
 
 export const TableBody = ({ className, ...props }: React.ComponentProps<'tbody'>) => (
@@ -25,7 +25,7 @@ export const TableRow = ({ className, ...props }: React.ComponentProps<'tr'>) =>
 
 export const TableHead = ({ className, ...props }: React.ComponentProps<'th'>) => (
   <th
-    className={cn('h-10 px-3 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground', className)}
+    className={cn('h-11 px-3 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground', className)}
     {...props}
   />
 );
