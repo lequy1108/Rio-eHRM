@@ -9,7 +9,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 import { fileUrl } from '@/lib/api';
 import { useBranding } from '@/lib/branding';
 import { usePendingCount } from '@/lib/approvals';
-import { canSee, NAV } from '@/lib/navigation';
+import { canSee, findNavItem, NAV } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -55,6 +55,7 @@ export function SidebarNav({
   layoutId?: string;
 }) {
   const pathname = usePathname();
+  const current = findNavItem(pathname);
   const { can } = useAuth();
   const { data: pending = 0 } = usePendingCount();
   const badges = { pendingApprovals: pending };
@@ -72,7 +73,7 @@ export function SidebarNav({
               </div>
             )}
             {items.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(item.href + '/');
+              const active = current?.href === item.href;
               const Icon = item.icon;
               return (
                 <Tooltip key={item.href} content={item.label} side="right" disabled={!collapsed}>

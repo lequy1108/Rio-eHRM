@@ -55,6 +55,18 @@ export class SettingsController {
 
   /** Cài đặt hợp đồng: người quản lý hợp đồng tự chỉnh được, không cần quyền cài đặt hệ thống */
   @ApiBearerAuth()
+  @Get('attendance')
+  @Permissions('attendance.manage')
+  attendance() {
+    return this.settings.get('attendance');
+  }
+
+  @Put('attendance')
+  @Permissions('attendance.manage')
+  saveAttendance(@Body() body: Record<string, unknown>) {
+    return this.settings.update('attendance', body ?? {});
+  }
+
   @Get('contract')
   @Permissions('contracts.manage')
   contract() {

@@ -153,19 +153,19 @@ Frontend, trải nghiệm người dùng
 
 ## 6. Ca làm việc & chấm công
 
-- [ ] [BE+FE] Danh mục ca: giờ vào/ra, nghỉ trưa, ca qua đêm, số công
-- [ ] [BE+FE] Phân ca theo phòng ban hoặc nhân viên, ca cố định hoặc xoay ca
+- [x] [BE+FE] Danh mục ca: giờ vào/ra, nghỉ trưa, ca qua đêm, số công _(Chấm công → Ca làm việc)_
+- [ ] [BE+FE] Phân ca theo phòng ban hoặc nhân viên, ca cố định hoặc xoay ca _(đã có: ca cố định theo phòng ban / nhân viên / ca mặc định, chọn ngày làm trong tuần; chưa có xoay ca)_
 - [ ] [FE] ⭐ Lịch phân ca dạng lưới (kéo thả, sao chép tuần)
-- [ ] [BE+FE] ⭐ Check-in/out trên web với 1 nút bấm
-- [ ] [BE] Giới hạn chấm công theo IP/wifi công ty hoặc GPS (bán kính quanh văn phòng)
+- [x] [BE+FE] ⭐ Check-in/out trên web với 1 nút bấm _(Chấm công của tôi, và thẻ trên Bảng điều khiển)_
+- [ ] [BE] Giới hạn chấm công theo IP/wifi công ty hoặc GPS (bán kính quanh văn phòng) _(đã có theo IP/dải IP; chưa có GPS)_
 - [ ] [BE+FE] Chụp ảnh khi chấm công (chống chấm hộ)
 - [ ] [BE] Nhập dữ liệu từ máy chấm công vân tay/khuôn mặt (file hoặc API)
-- [ ] [BE] Tính tự động: đi muộn, về sớm, thiếu giờ, quên chấm
-- [ ] [BE+FE] Quy định đi muộn: số phút cho phép, số lần mỗi tháng, mức trừ
-- [ ] [FE] ⭐ Bảng công tháng: lưới nhân viên × ngày, màu theo trạng thái
-- [ ] [BE+FE] HR sửa công thủ công (có lưu lý do)
-- [ ] [BE+FE] Chốt công/khoá công theo tháng (sau khi khoá không ai sửa được)
-- [ ] [BE+FE] Xuất bảng công ra Excel
+- [x] [BE] Tính tự động: đi muộn, về sớm, thiếu giờ, quên chấm _(công tính theo giờ làm trong ca, trừ giờ nghỉ)_
+- [ ] [BE+FE] Quy định đi muộn: số phút cho phép, số lần mỗi tháng, mức trừ _(đã có số phút cho phép theo ca, số lần tối đa mỗi tháng; mức trừ làm cùng Lương)_
+- [x] [FE] ⭐ Bảng công tháng: lưới nhân viên × ngày, màu theo trạng thái
+- [x] [BE+FE] HR sửa công thủ công (có lưu lý do) _(kèm đơn Giải trình chấm công qua luồng duyệt)_
+- [x] [BE+FE] Chốt công/khoá công theo tháng (sau khi khoá không ai sửa được)
+- [x] [BE+FE] Xuất bảng công ra Excel
 
 ## 7. Nghỉ phép
 

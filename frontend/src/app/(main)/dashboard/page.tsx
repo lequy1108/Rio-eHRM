@@ -14,6 +14,7 @@ import { formatDate } from '@/lib/format';
 import { GENDER_LABEL, type EmployeeStats, type EmployeeStatus, type Paginated } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
+import { PunchCard } from '@/components/attendance/punch-card';
 import { CalendarRail } from './_components/calendar-rail';
 import { ExpiringContracts } from './_components/expiring-contracts';
 import { HeadcountChart, type TrendPoint } from './_components/headcount-chart';
@@ -72,11 +73,12 @@ function StaffDashboard() {
             <span className="tone-chip tone-violet grid size-11 shrink-0 place-items-center rounded-xl">
               <Inbox className="size-5" />
             </span>
-            <p className="flex-1 text-sm text-muted-foreground">Chấm công, nghỉ phép và phiếu lương của bạn sẽ hiện ở đây khi công ty bật các chức năng đó</p>
+            <p className="flex-1 text-sm text-muted-foreground">Nghỉ phép và phiếu lương của bạn sẽ hiện ở đây khi công ty bật các chức năng đó</p>
           </CardContent>
         </Card>
       </div>
       <aside className="space-y-4">
+        <PunchCard compact />
         <CalendarRail />
         <MeCard />
       </aside>
@@ -246,6 +248,7 @@ export default function DashboardPage() {
       </div>
 
       <aside className="space-y-4">
+        <PunchCard compact />
         <CalendarRail />
         <MeCard />
       </aside>
