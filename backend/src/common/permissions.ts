@@ -27,6 +27,14 @@ export const PERMISSION_GROUPS = [
     ],
   },
   {
+    key: 'attendance',
+    label: 'Chấm công',
+    items: [
+      { key: 'attendance.view', label: 'Xem bảng công của mọi người' },
+      { key: 'attendance.manage', label: 'Quản lý ca làm việc, sửa công, chốt công, cài đặt chấm công' },
+    ],
+  },
+  {
     key: 'approvals',
     label: 'Phê duyệt',
     items: [{ key: 'approvals.manage', label: 'Cấu hình luồng duyệt, xem mọi đơn, đặt uỷ quyền cho người khác' }],
@@ -78,13 +86,15 @@ export const SYSTEM_ROLES: { code: string; name: string; description: string; pe
       'organization.manage',
       'catalogs.manage',
       'approvals.manage',
+      'attendance.view',
+      'attendance.manage',
     ],
   },
   {
     code: 'MANAGER',
     name: 'Quản lý',
     description: 'Xem hồ sơ nhân viên, không xem thông tin thuế và ngân hàng',
-    permissions: ['employees.view', 'employees.export'],
+    permissions: ['employees.view', 'employees.export', 'attendance.view'],
   },
   { code: 'EMPLOYEE', name: 'Nhân viên', description: 'Chỉ xem thông tin của mình', permissions: [] },
 ];

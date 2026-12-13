@@ -168,6 +168,22 @@ export class SecuritySettings {
   lockMinutes!: number;
 }
 
+export class AttendanceSettings {
+  /** Ca mặc định khi nhân viên và phòng ban chưa được gán ca ('' = chưa có) */
+  @IsOptional() @IsString() defaultShiftId!: string;
+
+  /** Ngày làm việc của ca mặc định, 1 = Thứ 2 … 7 = Chủ nhật, vd "1,2,3,4,5" */
+  @Matches(/^\s*[1-7](\s*,\s*[1-7]){0,6}\s*$/, { message: 'Ngày làm việc là các số 1–7 ngăn cách bằng dấu phẩy' })
+  workDays!: string;
+
+  /** IP hoặc dải IP (CIDR) được chấm công, mỗi dòng hoặc dấu phẩy một mục; trống = chấm ở đâu cũng được */
+  @IsOptional() @IsString() @MaxLength(2000) @trim() allowedIps!: string;
+
+  /** Số lần đi muộn tối đa mỗi tháng trước khi bị đánh dấu (0 = không giới hạn) */
+  @apply(...intRange(0, 31, 'Số lần đi muộn tối đa'))
+  maxLatePerMonth!: number;
+}
+
 export const SETTING_CLASSES = {
   company: CompanySettings,
   branding: BrandingSettings,
@@ -175,6 +191,7 @@ export const SETTING_CLASSES = {
   mail: MailSettings,
   security: SecuritySettings,
   contract: ContractSettings,
+  attendance: AttendanceSettings,
 };
 
 export type SettingGroup = keyof typeof SETTING_CLASSES;
@@ -187,6 +204,7 @@ export const SETTING_GROUP_LABEL: Record<SettingGroup, string> = {
   mail: 'Email',
   security: 'Bảo mật',
   contract: 'Hợp đồng',
+  attendance: 'Chấm công',
 };
 
 export const SETTING_DEFAULTS: SettingsMap = {
@@ -201,6 +219,7 @@ export const SETTING_DEFAULTS: SettingsMap = {
     representativeName: '',
     representativeTitle: 'Giám đốc',
   },
+  attendance: { defaultShiftId: '', workDays: '1,2,3,4,5', allowedIps: '', maxLatePerMonth: 0 },
   contract: { numberFormat: '{seq}/{year}/HĐLĐ', seqLength: 3, remindDays: '30,15,7', defaultWorkLocation: '' },
   branding: {
     appName: 'eHRM',

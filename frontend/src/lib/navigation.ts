@@ -3,6 +3,9 @@ import {
   Building2,
   FileSignature,
   FileText,
+  Clock,
+  CalendarClock,
+  Timer,
   Inbox,
   LayoutDashboard,
   ListTree,
@@ -47,6 +50,14 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
+    label: 'Chấm công',
+    items: [
+      { href: '/attendance/me', label: 'Chấm công của tôi', icon: Timer, keywords: 'cham cong check in vao ra giai trinh' },
+      { href: '/attendance', label: 'Bảng công', icon: CalendarClock, anyOf: ['attendance.view'], keywords: 'bang cong thang chot cong' },
+      { href: '/attendance/shifts', label: 'Ca làm việc', icon: Clock, anyOf: ['attendance.manage'], keywords: 'ca lam viec gan ca' },
+    ],
+  },
+  {
     label: 'Nhân sự',
     items: [
       { href: '/employees', label: 'Nhân viên', icon: Users, anyOf: ['employees.view'], keywords: 'nhan vien ho so' },
@@ -71,7 +82,7 @@ export const NAV: NavGroup[] = [
         href: '/settings',
         label: 'Cài đặt',
         icon: Settings,
-        anyOf: ['settings.manage', 'roles.manage', 'contracts.manage', 'approvals.manage'],
+        anyOf: ['settings.manage', 'roles.manage', 'contracts.manage', 'approvals.manage', 'attendance.manage'],
         keywords: 'cai dat cau hinh cong ty logo mau email bao mat phan quyen vai tro truong tuy chinh',
       },
     ],
@@ -83,12 +94,13 @@ export function canSee(item: NavItem, can: (...p: string[]) => boolean) {
   return item.anyOf.some((p) => can(p));
 }
 
-/** Tìm mục menu tương ứng với đường dẫn hiện tại */
+/** Tìm mục menu tương ứng với đường dẫn hiện tại (khớp dài nhất, vd /attendance/me thắng /attendance) */
 export function findNavItem(pathname: string) {
+  let best: NavItem | undefined;
   for (const g of NAV) {
     for (const i of g.items) {
-      if (pathname === i.href || pathname.startsWith(i.href + '/')) return i;
+      if ((pathname === i.href || pathname.startsWith(i.href + '/')) && (!best || i.href.length > best.href.length)) best = i;
     }
   }
-  return undefined;
+  return best;
 }
