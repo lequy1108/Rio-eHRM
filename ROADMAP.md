@@ -169,16 +169,17 @@ Frontend, trải nghiệm người dùng
 
 ## 7. Nghỉ phép
 
-- [ ] [BE+FE] Danh mục loại nghỉ: phép năm, ốm, thai sản, cưới, tang, việc riêng, không lương, nghỉ bù (có lương hoặc không)
-- [ ] [BE] Quỹ phép năm: 12 ngày + thâm niên (cứ 5 năm cộng thêm 1 ngày theo Bộ luật Lao động), tính theo tháng làm việc
-- [ ] [BE] Chuyển phép tồn sang năm sau, hạn sử dụng phép tồn
-- [ ] [FE] ⭐ Tạo đơn nghỉ: chọn ngày trên lịch, nghỉ nửa ngày, tự tính số ngày (trừ cuối tuần và ngày lễ)
-- [ ] [FE] ⭐ Xem phép còn lại ngay trong form
-- [ ] [BE] Kiểm tra trùng đơn, kiểm tra không đủ phép
-- [ ] [FE] Lịch nghỉ của team (xem ai vắng ngày nào)
-- [ ] [BE] Đơn đã duyệt tự cập nhật vào bảng công
-- [ ] [BE+FE] HR điều chỉnh quỹ phép thủ công
-- [ ] [BE+FE] Báo cáo sử dụng phép
+- [x] [BE+FE] Danh mục loại nghỉ: phép năm, ốm, thai sản, cưới, tang, việc riêng, không lương, nghỉ bù (có lương hoặc không) — Cài đặt → Nghỉ phép; mỗi loại chọn có lương, trừ phép năm, tối đa mỗi lần
+- [x] [BE] Quỹ phép năm: 12 ngày + thâm niên (cứ 5 năm cộng thêm 1 ngày theo Bộ luật Lao động), tính theo tháng làm việc — số ngày, số năm thâm niên, cấp cả năm hay theo tháng đều chỉnh trong Cài đặt
+- [x] [BE] Chuyển phép tồn sang năm sau, hạn sử dụng phép tồn
+- [x] [FE] ⭐ Tạo đơn nghỉ: chọn ngày trên lịch, nghỉ nửa ngày, tự tính số ngày (trừ cuối tuần và ngày lễ) — ngày làm việc lấy theo ca được gán
+- [x] [FE] ⭐ Xem phép còn lại ngay trong form
+- [x] [BE] Kiểm tra trùng đơn, kiểm tra không đủ phép — tính theo buổi sáng/chiều; có tuỳ chọn cho nghỉ âm phép
+- [x] [FE] Lịch nghỉ của team (xem ai vắng ngày nào)
+- [x] [BE] Đơn đã duyệt tự cập nhật vào bảng công — trạng thái Nghỉ phép / Nghỉ nửa ngày, loại có lương được tính công; HR huỷ được ngày nghỉ đã duyệt
+- [x] [BE+FE] HR điều chỉnh quỹ phép thủ công
+- [x] [BE+FE] Báo cáo sử dụng phép — Excel theo năm, có số ngày theo từng loại nghỉ
+- [ ] [BE] Tự cộng quỹ nghỉ bù từ giờ làm thêm (làm cùng OT ở giai đoạn 8)
 
 ## 8. Đơn từ khác
 

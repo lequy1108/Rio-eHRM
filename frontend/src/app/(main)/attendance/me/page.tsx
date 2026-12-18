@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { AlarmClock, CalendarCheck, CalendarX, FileClock, LogOut, Timer } from 'lucide-react';
+import { AlarmClock, CalendarCheck, CalendarX, FileClock, LogOut, Palmtree, Timer } from 'lucide-react';
 import { useState } from 'react';
 import { DayDialog } from '@/components/attendance/day-dialog';
 import { ExplainDialog } from '@/components/attendance/explain-dialog';
@@ -52,6 +52,11 @@ function Calendar({ days, onPick }: { days: DayResult[]; onPick: (d: DayResult) 
             </span>
             {d.status === 'HOLIDAY' ? (
               <span className="mt-auto line-clamp-2 text-[11px] leading-tight">{d.holiday}</span>
+            ) : d.leave && !d.checkIn ? (
+              <span className="mt-auto line-clamp-2 text-[11px] leading-tight">
+                {d.leave.name}
+                {d.leave.fraction < 1 && ' ½'}
+              </span>
             ) : d.checkIn || d.checkOut ? (
               <span className="mt-auto font-mono text-[11px] leading-tight text-foreground/80 tabular-nums">
                 {d.checkIn ?? '--:--'}
@@ -101,7 +106,7 @@ export default function MyAttendancePage() {
           <StatTile label="Số lần về sớm" value={s?.earlyCount} icon={LogOut} tone="tone-orange" note={s ? `${s.earlyMinutes} phút` : undefined} />
           <StatTile label="Quên chấm" value={s?.missing} icon={FileClock} tone="tone-pink" note="Bấm vào ngày để giải trình" />
           <StatTile label="Vắng" value={s?.absent} icon={CalendarX} tone="tone-pink" />
-          <StatTile label="Ngày lễ" value={s?.holidays} icon={CalendarCheck} tone="tone-violet" />
+          <StatTile label="Ngày nghỉ" value={s ? s.paidLeave + s.unpaidLeave : undefined} icon={Palmtree} tone="tone-cyan" note={s ? `Có lương ${s.paidLeave} · ngày lễ ${s.holidays}` : undefined} />
         </div>
       </div>
       <Card className="mt-6">

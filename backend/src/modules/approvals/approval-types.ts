@@ -22,6 +22,8 @@ export interface ApprovalTypeDef<P = Record<string, unknown>> {
   context?(payload: P): Record<string, unknown>;
   /** Chạy khi đơn được duyệt xong bước cuối */
   onApproved?(req: ApprovalRequest & { payload: P }, actorId: string | null): Promise<void>;
+  /** Chạy sau mọi lần đổi trạng thái (gửi, duyệt, từ chối, trả lại, huỷ, gửi lại) để đồng bộ dữ liệu riêng */
+  onStatusChange?(req: ApprovalRequest & { payload: P }): Promise<void>;
 }
 
 @Injectable()

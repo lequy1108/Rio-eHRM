@@ -5,6 +5,9 @@ import {
   FileText,
   Clock,
   CalendarClock,
+  CalendarDays,
+  Palmtree,
+  Wallet,
   Timer,
   Inbox,
   LayoutDashboard,
@@ -55,6 +58,14 @@ export const NAV: NavGroup[] = [
       { href: '/attendance/me', label: 'Chấm công của tôi', icon: Timer, keywords: 'cham cong check in vao ra giai trinh' },
       { href: '/attendance', label: 'Bảng công', icon: CalendarClock, anyOf: ['attendance.view'], keywords: 'bang cong thang chot cong' },
       { href: '/attendance/shifts', label: 'Ca làm việc', icon: Clock, anyOf: ['attendance.manage'], keywords: 'ca lam viec gan ca' },
+    ],
+  },
+  {
+    label: 'Nghỉ phép',
+    items: [
+      { href: '/leave', label: 'Nghỉ phép của tôi', icon: Palmtree, keywords: 'nghi phep don nghi phep nam xin nghi' },
+      { href: '/leave/calendar', label: 'Lịch nghỉ', icon: CalendarDays, keywords: 'lich nghi ai nghi team' },
+      { href: '/leave/balances', label: 'Quỹ phép', icon: Wallet, anyOf: ['leave.manage'], keywords: 'quy phep ton phep dieu chinh bao cao' },
     ],
   },
   {

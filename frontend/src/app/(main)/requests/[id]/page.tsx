@@ -7,9 +7,11 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { RequestStatusBadge } from '@/components/approvals/parts';
+import { ExplainPayload, LeavePayload } from '@/components/approvals/payload-view';
 import { ProfileUpdateDialog } from '@/components/approvals/profile-update-dialog';
 import { CodeTag } from '@/components/code-tag';
 import { FormField } from '@/components/form-field';
+import { LeaveDialog } from '@/components/leave/leave-dialog';
 import { PageHeader } from '@/components/page-header';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,9 @@ import { formatDateTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
 import { useConfirm } from '@/providers/confirm-provider';
+
+/** Loại đơn có form sửa để gửi lại */
+const EDITABLE = ['PROFILE_UPDATE', 'LEAVE_REQUEST'];
 
 type Mode = 'approve' | 'reject' | 'return';
 const MODE: Record<Mode, { title: string; button: string; required: boolean; placeholder: string }> = {
@@ -167,7 +172,7 @@ export default function RequestDetailPage() {
                 <Ban /> Huỷ đơn
               </Button>
             )}
-            {r.can.resubmit && (
+            {r.can.resubmit && EDITABLE.includes(r.type) && (
               <Button onClick={() => setEditing(true)}>
                 <Pencil /> Sửa và gửi lại
               </Button>
@@ -225,6 +230,10 @@ export default function RequestDetailPage() {
             <CardContent className="space-y-4">
               {r.type === 'PROFILE_UPDATE' ? (
                 <ProfileChanges changes={changes} />
+              ) : r.type === 'LEAVE_REQUEST' ? (
+                <LeavePayload p={r.payload} approved={r.status === 'APPROVED'} />
+              ) : r.type === 'ATTENDANCE_EXPLAIN' ? (
+                <ExplainPayload p={r.payload} approved={r.status === 'APPROVED'} />
               ) : (
                 <pre className="overflow-auto rounded-lg bg-muted p-3 text-xs">{JSON.stringify(r.payload, null, 2)}</pre>
               )}
@@ -348,7 +357,11 @@ export default function RequestDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <ProfileUpdateDialog open={editing} onOpenChange={setEditing} request={r} />
+      {r.type === 'LEAVE_REQUEST' ? (
+        <LeaveDialog open={editing} onOpenChange={setEditing} request={r} />
+      ) : (
+        <ProfileUpdateDialog open={editing} onOpenChange={setEditing} request={r} />
+      )}
     </>
   );
 }

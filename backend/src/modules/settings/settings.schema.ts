@@ -1,6 +1,7 @@
 import { Transform } from 'class-transformer';
 import {
   IsBoolean,
+  IsIn,
   IsEmail,
   IsInt,
   IsOptional,
@@ -184,6 +185,32 @@ export class AttendanceSettings {
   maxLatePerMonth!: number;
 }
 
+export class LeaveSettings {
+  /** Số ngày phép năm cơ bản (Điều 113 BLLĐ: 12 ngày với điều kiện bình thường) */
+  @apply(...intRange(0, 60, 'Số ngày phép năm'))
+  baseDays!: number;
+
+  /** Cứ đủ bao nhiêu năm làm việc thì cộng 1 ngày (Điều 114 BLLĐ: 5 năm); 0 = không cộng */
+  @apply(...intRange(0, 20, 'Số năm để cộng thêm phép'))
+  seniorityYears!: number;
+
+  /** YEARLY: có đủ phép cả năm từ đầu năm; MONTHLY: mỗi tháng làm việc được cộng 1/12 */
+  @IsIn(['YEARLY', 'MONTHLY'])
+  accrual!: 'YEARLY' | 'MONTHLY';
+
+  /** Số ngày phép còn lại tối đa được chuyển sang năm sau (0 = không chuyển) */
+  @apply(...intRange(0, 60, 'Số ngày chuyển sang năm sau'))
+  carryOverMax!: number;
+
+  /** Phép chuyển sang dùng được đến hết tháng này của năm sau */
+  @apply(...intRange(1, 12, 'Tháng hết hạn phép tồn'))
+  carryOverExpireMonth!: number;
+
+  /** Cho phép nghỉ quá số phép còn lại (âm phép) */
+  @IsBoolean()
+  allowNegative!: boolean;
+}
+
 export const SETTING_CLASSES = {
   company: CompanySettings,
   branding: BrandingSettings,
@@ -192,6 +219,7 @@ export const SETTING_CLASSES = {
   security: SecuritySettings,
   contract: ContractSettings,
   attendance: AttendanceSettings,
+  leave: LeaveSettings,
 };
 
 export type SettingGroup = keyof typeof SETTING_CLASSES;
@@ -205,6 +233,7 @@ export const SETTING_GROUP_LABEL: Record<SettingGroup, string> = {
   security: 'Bảo mật',
   contract: 'Hợp đồng',
   attendance: 'Chấm công',
+  leave: 'Nghỉ phép',
 };
 
 export const SETTING_DEFAULTS: SettingsMap = {
@@ -219,6 +248,7 @@ export const SETTING_DEFAULTS: SettingsMap = {
     representativeName: '',
     representativeTitle: 'Giám đốc',
   },
+  leave: { baseDays: 12, seniorityYears: 5, accrual: 'YEARLY', carryOverMax: 5, carryOverExpireMonth: 3, allowNegative: false },
   attendance: { defaultShiftId: '', workDays: '1,2,3,4,5', allowedIps: '', maxLatePerMonth: 0 },
   contract: { numberFormat: '{seq}/{year}/HĐLĐ', seqLength: 3, remindDays: '30,15,7', defaultWorkLocation: '' },
   branding: {

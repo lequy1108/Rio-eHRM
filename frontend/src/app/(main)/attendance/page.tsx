@@ -169,13 +169,13 @@ export default function TimesheetPage() {
                     {r.days.map((d) => {
                       const s = DAY_STATUS[d.status];
                       const quiet = !s.tone;
-                      const label = d.status === 'ON_TIME' ? String(d.workValue) : s.short;
+                      const label = d.status === 'ON_TIME' ? String(d.workValue) : d.leave ? `${d.leave.code}${d.leave.fraction < 1 ? '½' : ''}` : s.short;
                       return (
                         <td key={d.date} className="border-t px-0.5 py-2 text-center group-hover:bg-muted/40">
                           <button
                             onClick={() => setTarget({ employeeId: r.employee.id, date: d.date })}
                             disabled={d.status === 'FUTURE'}
-                            title={`${d.date.split('-').reverse().join('/')} · ${s.label}${d.checkIn ? ` · ${d.checkIn}–${d.checkOut ?? '--:--'}` : ''}${d.manual ? ' · đã sửa tay' : ''}`}
+                            title={`${d.date.split('-').reverse().join('/')} · ${d.leave ? `${d.leave.name}${d.leave.fraction < 1 ? ' nửa ngày' : ''}` : s.label}${d.checkIn ? ` · ${d.checkIn}–${d.checkOut ?? '--:--'}` : ''}${d.manual ? ' · đã sửa tay' : ''}`}
                             className={cn(
                               'relative mx-auto grid size-8 place-items-center rounded-lg font-mono text-[11px] font-medium tabular-nums',
                               quiet ? 'text-muted-foreground/40 hover:bg-muted' : cn('tone-chip hover:ring-1 hover:ring-[var(--tone)]', s.tone),

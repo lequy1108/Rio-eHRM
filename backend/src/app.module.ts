@@ -19,6 +19,7 @@ import { HealthController } from './modules/health/health.controller';
 import { PositionsModule } from './modules/positions/positions.module';
 import { RolesModule } from './modules/roles/roles.module';
 import { AttendanceModule } from './modules/attendance/attendance.module';
+import { LeaveModule } from './modules/leave/leave.module';
 import { ApprovalsModule } from './modules/approvals/approvals.module';
 import { NotificationsModule } from './modules/notifications/notifications';
 import { HolidaysModule } from './modules/holidays/holidays';
@@ -48,6 +49,7 @@ import { UsersModule } from './modules/users/users.module';
     NotificationsModule,
     ApprovalsModule,
     AttendanceModule,
+    LeaveModule,
   ],
   controllers: [HealthController],
   providers: [
