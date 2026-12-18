@@ -64,7 +64,7 @@ export function StatTile({
   tone,
 }: {
   label: string;
-  value?: number;
+  value?: number | string;
   note?: string;
   href?: string;
   icon: LucideIcon;

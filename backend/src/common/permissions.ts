@@ -35,6 +35,11 @@ export const PERMISSION_GROUPS = [
     ],
   },
   {
+    key: 'leave',
+    label: 'Nghỉ phép',
+    items: [{ key: 'leave.manage', label: 'Loại nghỉ, quỹ phép, điều chỉnh phép, báo cáo và lịch nghỉ của mọi người' }],
+  },
+  {
     key: 'approvals',
     label: 'Phê duyệt',
     items: [{ key: 'approvals.manage', label: 'Cấu hình luồng duyệt, xem mọi đơn, đặt uỷ quyền cho người khác' }],
@@ -88,6 +93,7 @@ export const SYSTEM_ROLES: { code: string; name: string; description: string; pe
       'approvals.manage',
       'attendance.view',
       'attendance.manage',
+      'leave.manage',
     ],
   },
   {

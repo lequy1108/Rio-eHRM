@@ -9,6 +9,8 @@ export type DayStatus =
   | 'MISSING_OUT'
   | 'ABSENT'
   | 'HOLIDAY'
+  | 'LEAVE'
+  | 'HALF_LEAVE'
   | 'OFF'
   | 'NO_SHIFT'
   | 'FUTURE';
@@ -34,6 +36,8 @@ export interface DayResult {
   workValue: number;
   standardValue: number;
   holiday: string | null;
+  /** Đơn nghỉ đã duyệt phủ ngày này */
+  leave: { code: string; name: string; fraction: number; paid: boolean } | null;
   manual: boolean;
   note: string | null;
 }
@@ -48,6 +52,8 @@ export interface MonthSummary {
   missing: number;
   absent: number;
   holidays: number;
+  paidLeave: number;
+  unpaidLeave: number;
   overLateLimit: boolean;
 }
 
@@ -97,6 +103,8 @@ export const DAY_STATUS: Record<DayStatus, { label: string; tone: string; short:
   MISSING_OUT: { label: 'Quên chấm ra', tone: 'tone-pink', short: 'TR' },
   ABSENT: { label: 'Vắng', tone: 'tone-pink', short: 'V' },
   HOLIDAY: { label: 'Ngày lễ', tone: 'tone-violet', short: 'L' },
+  LEAVE: { label: 'Nghỉ phép', tone: 'tone-cyan', short: 'P' },
+  HALF_LEAVE: { label: 'Nghỉ nửa ngày', tone: 'tone-cyan', short: 'P/2' },
   OFF: { label: 'Nghỉ theo lịch', tone: '', short: '' },
   NO_SHIFT: { label: 'Chưa có ca', tone: '', short: '–' },
   FUTURE: { label: 'Chưa tới', tone: '', short: '' },

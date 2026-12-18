@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/button';
 import { DAY_STATUS, monthLabel, shiftMonth, thisMonth, WEEKDAYS, type DayStatus } from '@/lib/attendance';
 import { cn } from '@/lib/utils';
 
-export function MonthNav({ month, onChange }: { month: string; onChange: (m: string) => void }) {
+export function MonthNav({ month, onChange, future }: { month: string; onChange: (m: string) => void; future?: boolean }) {
   return (
     <div className="flex items-center gap-1 rounded-xl bg-card p-1">
       <Button variant="ghost" size="icon-sm" aria-label="Tháng trước" onClick={() => onChange(shiftMonth(month, -1))}>
         <ChevronLeft />
       </Button>
       <span className="min-w-28 text-center text-sm font-medium tabular-nums">{monthLabel(month)}</span>
-      <Button variant="ghost" size="icon-sm" aria-label="Tháng sau" disabled={month >= thisMonth()} onClick={() => onChange(shiftMonth(month, 1))}>
+      <Button variant="ghost" size="icon-sm" aria-label="Tháng sau" disabled={!future && month >= thisMonth()} onClick={() => onChange(shiftMonth(month, 1))}>
         <ChevronRight />
       </Button>
     </div>
@@ -31,7 +31,7 @@ export function DayStatusBadge({ status, className }: { status: DayStatus; class
 
 /** Chú thích màu cho lịch / bảng công */
 export function StatusLegend({ only }: { only?: DayStatus[] }) {
-  const list = only ?? (['ON_TIME', 'LATE', 'EARLY', 'MISSING_OUT', 'ABSENT', 'HOLIDAY', 'OFF'] as DayStatus[]);
+  const list = only ?? (['ON_TIME', 'LATE', 'EARLY', 'MISSING_OUT', 'ABSENT', 'LEAVE', 'HOLIDAY', 'OFF'] as DayStatus[]);
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
       {list.map((k) => {

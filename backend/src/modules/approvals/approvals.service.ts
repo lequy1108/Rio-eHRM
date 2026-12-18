@@ -268,6 +268,13 @@ export class ApprovalsService implements OnApplicationBootstrap {
     });
   }
 
+  /** Báo cho loại đơn biết trạng thái vừa đổi */
+  private async changed(id: string) {
+    const req = await this.requests.findOne({ where: { id } });
+    const def = req && this.types.get(req.type);
+    if (req && def?.onStatusChange) await def.onStatusChange(req);
+  }
+
   async submit(user: JwtUser, type: string, payload: Record<string, unknown>, note?: string | null) {
     const def = this.types.get(type);
     if (!def) throw new BadRequestException('Loại đơn không tồn tại');
@@ -304,6 +311,7 @@ export class ApprovalsService implements OnApplicationBootstrap {
       if (s.status === 'SKIPPED') await this.log(req.id, ActionType.AUTO, null, { stepIndex: i, comment: s.note });
     }
     await this.advance(req, 0, null);
+    await this.changed(req.id);
     return this.findOne(user, req.id);
   }
 
@@ -321,6 +329,7 @@ export class ApprovalsService implements OnApplicationBootstrap {
     Object.assign(req.steps[i], { status: 'APPROVED', actedBy: user.sub, onBehalfOf, actedAt: new Date().toISOString(), comment: comment || null });
     await this.log(req.id, ActionType.APPROVE, user.sub, { stepIndex: i, comment: comment || null, onBehalfOf });
     await this.advance(req, i + 1, user.sub);
+    await this.changed(id);
     return this.findOne(user, id);
   }
 
@@ -343,6 +352,7 @@ export class ApprovalsService implements OnApplicationBootstrap {
       link: this.link(req),
       email: await this.emailOn(req.type),
     });
+    await this.changed(id);
     return this.findOne(user, id);
   }
 
@@ -371,6 +381,7 @@ export class ApprovalsService implements OnApplicationBootstrap {
     if (pending?.status === 'PENDING') {
       await this.notifications.notify(pending.approverIds, { type: 'APPROVAL_RESULT', title: `Đơn ${req.code} đã được người gửi huỷ`, link: this.link(req) });
     }
+    await this.changed(id);
     return this.findOne(user, id);
   }
 
@@ -392,6 +403,7 @@ export class ApprovalsService implements OnApplicationBootstrap {
     });
     await this.log(req.id, ActionType.RESUBMIT, user.sub, { comment: note ?? null });
     await this.advance(req, 0, null);
+    await this.changed(id);
     return this.findOne(user, id);
   }
 

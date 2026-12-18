@@ -114,6 +114,12 @@ export function DayDialog({
               </div>
               {d.workedMinutes > 0 && <p className="text-xs text-muted-foreground">Thời gian làm trong ca: {fmtMinutes(d.workedMinutes)}</p>}
               {d.holiday && <p className="text-sm">Ngày lễ: {d.holiday}</p>}
+              {d.leave && (
+                <p className="text-sm">
+                  Nghỉ theo đơn: {d.leave.name}
+                  {d.leave.fraction < 1 ? ' nửa ngày' : ''} · {d.leave.paid ? 'có lương' : 'không lương'}
+                </p>
+              )}
               {d.manual && (
                 <p className="rounded-xl bg-[color-mix(in_oklab,var(--tone-amber)_12%,transparent)] px-3 py-2 text-sm">
                   Đã sửa tay{d.note ? `: ${d.note}` : ''}

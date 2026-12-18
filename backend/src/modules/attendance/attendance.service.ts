@@ -8,6 +8,7 @@ import { ExcelService } from '../../common/shared/excel.service';
 import { Employee } from '../employees/entities/employee.entity';
 import { Holiday } from '../holidays/holiday.entity';
 import { SettingsService } from '../settings/settings.service';
+import { Leave, leaveFraction } from '../leave/leave.entities';
 import { AttendanceDay, AttendanceLog, AttendancePeriod, PunchSource, Shift } from './attendance.entities';
 import { ShiftResolver, ShiftsService } from './shifts';
 import { addDays, at, ipAllowed, isoWeekday, minutes, monthDays, vnDate, vnTime } from './time';
@@ -23,6 +24,8 @@ export type DayStatus =
   | 'MISSING_OUT' // Quên chấm ra
   | 'ABSENT' // Vắng không chấm
   | 'HOLIDAY' // Ngày lễ
+  | 'LEAVE' // Nghỉ cả ngày theo đơn đã duyệt
+  | 'HALF_LEAVE' // Nghỉ nửa ngày theo đơn đã duyệt
   | 'OFF' // Ngày nghỉ theo lịch
   | 'NO_SHIFT' // Chưa được gán ca
   | 'FUTURE'; // Chưa tới
@@ -40,6 +43,8 @@ export interface DayResult {
   /** Công tối đa của ngày (để tính tỉ lệ) */
   standardValue: number;
   holiday: string | null;
+  /** Đơn nghỉ đã duyệt phủ ngày này */
+  leave: { code: string; name: string; fraction: number; paid: boolean } | null;
   manual: boolean;
   note: string | null;
 }
@@ -69,6 +74,7 @@ export class AttendanceService {
     @InjectRepository(AttendancePeriod) private readonly periods: Repository<AttendancePeriod>,
     @InjectRepository(Employee) private readonly employees: Repository<Employee>,
     @InjectRepository(Holiday) private readonly holidays: Repository<Holiday>,
+    @InjectRepository(Leave) private readonly leaves: Repository<Leave>,
     private readonly shifts: ShiftsService,
     private readonly settings: SettingsService,
     private readonly excel: ExcelService,
@@ -77,7 +83,38 @@ export class AttendanceService {
 
   /* ---------------- Tính công một ngày ---------------- */
 
-  evaluate(date: string, r: ReturnType<ShiftResolver['resolve']>, day: AttendanceDay | undefined, holiday: Holiday | undefined, now = new Date()): DayResult {
+  evaluate(
+    date: string,
+    r: ReturnType<ShiftResolver['resolve']>,
+    day: AttendanceDay | undefined,
+    holiday: Holiday | undefined,
+    now = new Date(),
+    leave?: DayResult['leave'],
+  ): DayResult {
+    const res = this.evaluateBase(date, r, day, holiday, now);
+    if (!leave || !r || !['ON_TIME', 'LATE', 'EARLY', 'LATE_EARLY', 'WORKING', 'NOT_YET', 'MISSING_IN', 'MISSING_OUT', 'ABSENT', 'FUTURE'].includes(res.status)) {
+      return res;
+    }
+    // Ngày làm việc có đơn nghỉ đã duyệt
+    res.leave = leave;
+    const std = r.shift.workValue;
+    res.standardValue = std;
+    const leaveValue = leave.paid ? round2(std * leave.fraction) : 0;
+    if (day?.manualWorkValue != null) {
+      res.status = leave.fraction >= 1 ? 'LEAVE' : 'HALF_LEAVE';
+      return res;
+    }
+    if (leave.fraction >= 1) {
+      Object.assign(res, { status: 'LEAVE', workValue: leaveValue, lateMinutes: 0, earlyMinutes: 0 });
+    } else {
+      // Nửa ngày nghỉ, nửa ngày làm: không tính muộn/sớm, công = phần làm + phần nghỉ có lương
+      const worked = res.status === 'FUTURE' || res.status === 'NOT_YET' ? 0 : res.workValue;
+      Object.assign(res, { status: 'HALF_LEAVE', workValue: round2(Math.min(std, worked + leaveValue)), lateMinutes: 0, earlyMinutes: 0 });
+    }
+    return res;
+  }
+
+  private evaluateBase(date: string, r: ReturnType<ShiftResolver['resolve']>, day: AttendanceDay | undefined, holiday: Holiday | undefined, now = new Date()): DayResult {
     const today = vnDate(now);
     const base: DayResult = {
       date,
@@ -91,6 +128,7 @@ export class AttendanceService {
       workValue: 0,
       standardValue: 0,
       holiday: holiday?.name ?? null,
+      leave: null,
       manual: !!day?.manual,
       note: day?.note ?? null,
     };
@@ -139,10 +177,14 @@ export class AttendanceService {
 
   /** Tổng hợp một tháng */
   summarize(list: DayResult[]) {
-    const s = { workValue: 0, standard: 0, lateCount: 0, lateMinutes: 0, earlyCount: 0, earlyMinutes: 0, missing: 0, absent: 0, holidays: 0 };
+    const s = { workValue: 0, standard: 0, lateCount: 0, lateMinutes: 0, earlyCount: 0, earlyMinutes: 0, missing: 0, absent: 0, holidays: 0, paidLeave: 0, unpaidLeave: 0 };
     for (const d of list) {
       s.workValue += d.workValue;
-      if (['ON_TIME', 'LATE', 'EARLY', 'LATE_EARLY', 'MISSING_IN', 'MISSING_OUT', 'ABSENT', 'WORKING', 'NOT_YET'].includes(d.status)) s.standard += d.standardValue;
+      if (['ON_TIME', 'LATE', 'EARLY', 'LATE_EARLY', 'MISSING_IN', 'MISSING_OUT', 'ABSENT', 'WORKING', 'NOT_YET', 'LEAVE', 'HALF_LEAVE'].includes(d.status)) s.standard += d.standardValue;
+      if (d.leave) {
+        if (d.leave.paid) s.paidLeave += d.leave.fraction;
+        else s.unpaidLeave += d.leave.fraction;
+      }
       if (d.lateMinutes) (s.lateCount++, (s.lateMinutes += d.lateMinutes));
       if (d.earlyMinutes) (s.earlyCount++, (s.earlyMinutes += d.earlyMinutes));
       if (d.status === 'MISSING_IN' || d.status === 'MISSING_OUT') s.missing++;
@@ -153,6 +195,34 @@ export class AttendanceService {
     s.standard = round2(s.standard);
     const max = this.settings.get('attendance').maxLatePerMonth;
     return { ...s, overLateLimit: max > 0 && s.lateCount > max };
+  }
+
+  /** Đơn nghỉ đã duyệt theo nhân viên + ngày trong khoảng */
+  private async leaveMap(employeeIds: string[], from: string, to: string) {
+    const m = new Map<string, DayResult['leave']>();
+    if (!employeeIds.length) return m;
+    const rows = await this.leaves
+      .createQueryBuilder('l')
+      .leftJoinAndSelect('l.leaveType', 't')
+      .where('l.employeeId IN (:...ids)', { ids: employeeIds })
+      .andWhere("l.status = 'APPROVED'")
+      .andWhere('l.startDate <= :to AND l.endDate >= :from', { from, to })
+      .getMany();
+    for (const l of rows) {
+      for (let d = l.startDate < from ? from : l.startDate; d <= l.endDate && d <= to; d = addDays(d, 1)) {
+        const f = leaveFraction(l, d);
+        if (!f) continue;
+        const key = `${l.employeeId}:${d}`;
+        const cur = m.get(key);
+        m.set(key, {
+          code: l.leaveType?.code ?? '',
+          name: cur ? `${cur.name}, ${l.leaveType?.name}` : (l.leaveType?.name ?? 'Nghỉ'),
+          fraction: Math.min(1, (cur?.fraction ?? 0) + f),
+          paid: cur ? cur.paid && !!l.leaveType?.paid : !!l.leaveType?.paid,
+        });
+      }
+    }
+    return m;
   }
 
   private async holidayMap(from: string, to: string) {
@@ -227,16 +297,17 @@ export class AttendanceService {
     const now = new Date();
     const resolver = await this.shifts.resolver();
     const date = this.workDateFor(emp, now, resolver);
-    const [day, hol, logs] = await Promise.all([
+    const [day, hol, logs, lv] = await Promise.all([
       this.days.findOne({ where: { employeeId: emp.id, workDate: date } }),
       this.holidays.findOne({ where: { date } }),
       this.logs.find({ where: { employeeId: emp.id, workDate: date, voided: false }, order: { time: 'ASC' } }),
+      this.leaveMap([emp.id], date, date),
     ]);
     const cfg = this.settings.get('attendance');
     return {
       date,
       now: now.toISOString(),
-      day: this.evaluate(date, resolver.resolve(emp, date), day ?? undefined, hol ?? undefined, now),
+      day: this.evaluate(date, resolver.resolve(emp, date), day ?? undefined, hol ?? undefined, now, lv.get(`${emp.id}:${date}`)),
       punches: logs.map((l) => ({ time: vnTime(l.time), source: l.source })),
       ip: ip.replace(/^::ffff:/, ''),
       ipAllowed: ipAllowed(ip, cfg.allowedIps),
@@ -340,16 +411,17 @@ export class AttendanceService {
     if (!canViewAll && user.employeeId !== employeeId) throw new ForbiddenException('Bạn chỉ xem được công của mình');
     const emp = await this.employees.findOne({ where: { id: employeeId }, relations: { department: true, position: true } });
     if (!emp) throw new NotFoundException('Không tìm thấy nhân viên');
-    const [day, hol, logs, locked] = await Promise.all([
+    const [day, hol, logs, locked, lv] = await Promise.all([
       this.days.findOne({ where: { employeeId, workDate: date } }),
       this.holidays.findOne({ where: { date } }),
       this.logs.find({ where: { employeeId, workDate: date }, order: { time: 'ASC' } }),
       this.isLocked(date),
+      this.leaveMap([employeeId], date, date),
     ]);
     const r = (await this.shifts.resolver()).resolve(emp, date);
     return {
       employee: { id: emp.id, code: emp.code, fullName: emp.fullName, avatarUrl: emp.avatarUrl, department: emp.department?.name ?? null },
-      day: this.evaluate(date, r, day ?? undefined, hol ?? undefined),
+      day: this.evaluate(date, r, day ?? undefined, hol ?? undefined, new Date(), lv.get(`${employeeId}:${date}`)),
       workDays: r ? [...r.workDays] : [],
       shiftSource: r?.source ?? null,
       locked,
@@ -366,10 +438,15 @@ export class AttendanceService {
   /** Tính bảng công cho một nhóm nhân viên trong tháng */
   private async compute(emps: Employee[], month: string) {
     const dates = monthDays(month);
-    const [resolver, hol, rows] = await Promise.all([
+    const [resolver, hol, rows, lv] = await Promise.all([
       this.shifts.resolver(),
       this.holidayMap(dates[0], dates[dates.length - 1]),
       emps.length ? this.days.find({ where: { employeeId: In(emps.map((e) => e.id)), workDate: Between(dates[0], dates[dates.length - 1]) } }) : [],
+      this.leaveMap(
+        emps.map((e) => e.id),
+        dates[0],
+        dates[dates.length - 1],
+      ),
     ]);
     const key = new Map(rows.map((d) => [`${d.employeeId}:${d.workDate}`, d]));
     const now = new Date();
@@ -379,7 +456,7 @@ export class AttendanceService {
         if (e.hireDate && date < e.hireDate) {
           return { ...this.evaluate(date, null, undefined, undefined, now), status: 'OFF' as DayStatus, shift: null };
         }
-        return this.evaluate(date, resolver.resolve(e, date), key.get(`${e.id}:${date}`), hol.get(date), now);
+        return this.evaluate(date, resolver.resolve(e, date), key.get(`${e.id}:${date}`), hol.get(date), now, lv.get(`${e.id}:${date}`));
       });
       return {
         employee: { id: e.id, code: e.code, fullName: e.fullName, avatarUrl: e.avatarUrl, department: e.department?.name ?? null, position: e.position?.name ?? null },
@@ -425,6 +502,7 @@ export class AttendanceService {
     const rows = await this.compute(emps, q.month);
     const dates = monthDays(q.month);
     const CODE: Partial<Record<DayStatus, string>> = { HOLIDAY: 'L', OFF: '', ABSENT: 'V', MISSING_IN: 'TV', MISSING_OUT: 'TR', NO_SHIFT: '', FUTURE: '', NOT_YET: '' };
+    const leaveCode = (x: DayResult) => (x.leave ? `${x.leave.code}${x.leave.fraction < 1 ? '/2' : ''}` : null);
     type Row = (typeof rows)[number];
     const columns = [
       { header: 'Mã NV', key: 'code', width: 10, value: (r: Row) => r.employee.code },
@@ -436,12 +514,14 @@ export class AttendanceService {
         width: 5,
         value: (r: Row) => {
           const x = r.days[i];
-          return CODE[x.status] ?? (x.workValue ? x.workValue : '');
+          return leaveCode(x) ?? CODE[x.status] ?? (x.workValue ? x.workValue : '');
         },
       })),
       { header: 'Tổng công', key: 'total', width: 10, value: (r: Row) => r.summary.workValue },
       { header: 'Công chuẩn', key: 'std', width: 10, value: (r: Row) => r.summary.standard },
       { header: 'Ngày lễ', key: 'hol', width: 8, value: (r: Row) => r.summary.holidays },
+      { header: 'Nghỉ có lương', key: 'pl', width: 12, value: (r: Row) => r.summary.paidLeave },
+      { header: 'Nghỉ không lương', key: 'ul', width: 14, value: (r: Row) => r.summary.unpaidLeave },
       { header: 'Số lần muộn', key: 'lc', width: 10, value: (r: Row) => r.summary.lateCount },
       { header: 'Phút muộn', key: 'lm', width: 10, value: (r: Row) => r.summary.lateMinutes },
       { header: 'Số lần về sớm', key: 'ec', width: 12, value: (r: Row) => r.summary.earlyCount },
